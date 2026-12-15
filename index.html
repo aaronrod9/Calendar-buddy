@@ -49,7 +49,17 @@ input[type=text],input[type=date],input[type=number],select{background:var(--bg)
 .vals{display:flex;flex-direction:column;gap:1px;font-size:11px;line-height:1.2;overflow:hidden}
 .v{white-space:nowrap}.v.miss{color:#e5484d}.sel .v.miss{color:#ff8a8f}.v .u{display:none}
 @media(min-width:560px){.v .u{display:inline}}
-#shw[aria-pressed="true"]{background:var(--sel);color:var(--selink);border-color:var(--sel)}
+/* Options menu (top-right corner) */
+.toprow{display:flex;gap:8px;align-items:center;margin-bottom:12px}.toprow .vsw{flex:1;margin:0}
+.menu{position:relative;flex:none}
+#mbtn{width:40px;height:34px;padding:0;font-size:20px;line-height:1;font-weight:700}
+#mbtn[aria-expanded="true"]{background:var(--sel);color:var(--selink);border-color:var(--sel)}
+#mlist{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:210px;display:grid;gap:2px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+#mlist[hidden]{display:none}
+#mlist button{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-radius:8px;padding:9px 10px;text-align:left}
+#mlist button[hidden]{display:none}
+@media(hover:hover){#mlist button:hover{background:var(--bg)}}
+#shw:after{content:"";color:var(--today);font-weight:700}#shw[aria-pressed="true"]:after{content:"✓"}
 .pill[aria-pressed="true"].clean{background:#12a594;color:#fff;border-color:#12a594}
 .pill[aria-pressed="true"].slip{background:#e5484d;color:#fff;border-color:#e5484d}
 #setup{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))}
@@ -62,7 +72,12 @@ input[type=text],input[type=date],input[type=number],select{background:var(--bg)
 .prim{background:var(--sel);color:var(--selink);border-color:var(--sel);padding:8px 16px}
 .prim:disabled{opacity:.4;cursor:not-allowed}
 .seg{flex:1}
-#trk h2{margin-bottom:0}
+/* Collapsible side panels: the header button opens and closes the panel body. */
+.fold>.fh{margin:0}
+.fh button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border:0;padding:0;background:none;text-align:left;font-weight:700}
+.chev:after{content:"›";display:inline-block;color:var(--mute);font-size:24px;line-height:1;transition:transform .15s}
+.fh button[aria-expanded="true"] .chev:after{transform:rotate(90deg)}
+.fb{margin-top:10px}.fb[hidden]{display:none}
 #trk .row{border-top:1px solid var(--line)}
 .plus{display:block;width:100%;margin-top:10px;padding:8px;border:1.5px dashed var(--line);border-radius:10px;font-size:15px;font-weight:600;line-height:1.2;color:var(--mute)}
 @media(hover:hover){.plus:hover{color:var(--ink);border-color:var(--mute)}}
@@ -101,8 +116,16 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
 .wkd .marks{margin-top:5px}
 .vblk{margin-top:18px}.vblk h2{margin-bottom:4px}
 .dots{display:flex;gap:3px;flex:none}.dots i{width:11px;height:11px;border-radius:3px;background:var(--line)}.dots i.miss{background:#e5484d;opacity:.55}
-.dsum{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dsum>div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}.dsum>div>b{display:block;font-size:22px}.sel .tdc{color:inherit;opacity:.85}
+.sel .tdc{color:inherit;opacity:.85}
 #todo .head .add{flex:none}
+.dlist h2{margin-bottom:2px}
+.slipb{color:#e5484d}
+.dsec h3{margin:14px 0 2px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}.dsec:first-child h3{margin-top:0}
+/* Perfect day: every logged goal met. Neon green with dark text; the selected day gets a dark ring instead of its usual fill. */
+.cell.perfect,.wkd.perfect{background:#39ff14;border-color:#39ff14;color:#0b1a05}
+.cell.perfect .n,.cell.perfect .star,.cell.perfect .tdc,.wkd.perfect .n,.wkd.perfect .wkn b,.wkd.perfect .sub,.wkd.perfect .tdc{color:inherit;opacity:1}
+.cell.perfect.sel,.wkd.perfect.sel{box-shadow:inset 0 0 0 3px #0b1a05}
+.bul{width:26px;height:26px;flex:none;display:grid;place-items:center}.bul:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
 :root[data-accent="forest"]{--bg:#eef4f0;--panel:#fff;--line:#d5e3da;--sel:#1d3a2c;--today:#1f8a5b}
 @media (prefers-color-scheme:dark){:root[data-accent="forest"]:not([data-theme="light"]){--bg:#0f1813;--panel:#16231c;--line:#26392e;--sel:#e3efe8;--today:#4cc38a}}
 :root[data-accent="forest"][data-theme="dark"]{--bg:#0f1813;--panel:#16231c;--line:#26392e;--sel:#e3efe8;--today:#4cc38a}
@@ -135,16 +158,21 @@ body.locked main{display:none}
 <div id="login"></div>
 <main>
 <section id="cal">
-  <div class="add vsw" id="vsw" role="group" aria-label="View"></div>
-  <div class="head"><h1 id="mt"></h1><div><button id="clr" aria-label="Colors" title="Colors">🎨</button> <button id="stp">Setup</button> <button id="shw" aria-pressed="true">Show numbers</button> <button id="prev" aria-label="Previous month">‹</button> <button id="tod">Today</button> <button id="next" aria-label="Next month">›</button> <button id="out">Log out</button></div></div>
+  <div class="toprow"><div class="add vsw" id="vsw" role="group" aria-label="View"></div>
+    <div class="menu"><button type="button" id="mbtn" aria-label="Options" title="Options" aria-expanded="false" aria-controls="mlist">⋯</button>
+      <div id="mlist" hidden><button type="button" id="clr">🎨 Theme</button><button type="button" id="shw" aria-pressed="true">🔢 Show numbers</button><button type="button" id="stp">⚙️ Setup</button><button type="button" id="out">Log out</button></div></div></div>
+  <div class="head"><h1 id="mt"></h1><div><button id="prev" aria-label="Previous month">‹</button> <button id="tod">Today</button> <button id="next" aria-label="Next month">›</button></div></div>
   <div id="vmonth"><div class="dow" id="dow"></div><div class="grid" id="grid"></div></div><div id="vweek" hidden></div><div id="vday" hidden></div>
 </section>
 <div id="side">
-  <section><h2 id="dt"></h2><div id="day"></div></section>
-  <section id="todo" aria-label="To-do list"></section>
-  <section id="trk"><h2>Goals</h2><div id="habits"></div><div id="metrics"></div><div id="breaks"></div><div id="goals"></div>
+  <section id="dayp" class="fold"><h2 class="fh"><button type="button" aria-controls="dayb"><span id="dt"></span><span class="chev" aria-hidden="true"></span></button></h2>
+    <div class="fb" id="dayb"><div id="day"></div></div></section>
+  <section id="todo" class="fold" aria-label="To-do list"><h2 class="fh"><button type="button" aria-controls="todob"><span id="tdt">To do</span><span class="chev" aria-hidden="true"></span></button></h2>
+    <div class="fb" id="todob"></div></section>
+  <section id="trk" class="fold"><h2 class="fh"><button type="button" aria-controls="trkb"><span>Goals</span><span class="chev" aria-hidden="true"></span></button></h2>
+    <div class="fb" id="trkb"><div id="habits"></div><div id="metrics"></div><div id="breaks"></div><div id="goals"></div>
     <div id="none" class="empty" hidden>Nothing tracked yet. Hit Add goals to start.</div>
-    <button id="plus" class="plus">Add goals +</button></section>
+    <button id="plus" class="plus">Add goals +</button></div></section>
 </div>
 </main>
 <dialog id="thm" aria-labelledby="thmt">
@@ -154,6 +182,10 @@ body.locked main{display:none}
   <div class="sub" style="margin-top:12px">Light or dark</div>
   <div class="add" id="thmode" role="group" aria-label="Light or dark" style="margin-top:6px"></div>
   <div class="dacts"><button type="button" class="prim" id="thdone">Done</button></div>
+</dialog>
+<dialog id="tdlg" aria-labelledby="tdlgt">
+  <h2 id="tdlgt">Edit to-do</h2>
+  <div id="tdbody"></div>
 </dialog>
 <dialog id="dlg" aria-labelledby="dlgt">
   <h2 id="dlgt">New goal</h2>
@@ -213,39 +245,106 @@ function toggle(hid,k){var a=S.log[k]||[],i=a.indexOf(hid);if(i>-1)a.splice(i,1)
 var tdScope="day";try{tdScope=localStorage.getItem("hctd")==="week"?"week":"day"}catch(e){}
 function wk(k){var d=parse(k);d.setDate(d.getDate()-d.getDay());return key(d)}
 function tdKey(scope,k){return scope==="week"?wk(k):k}
-function tdList(scope,k){var t=tdKey(scope,k);return S.todos.filter(function(x){return x.scope===scope&&x.key===t})}
-function tdCount(k){var a=tdList("day",k);if(!a.length)return null;var n=a.filter(function(x){return x.done}).length;return h("span",{class:"tdc"+(n===a.length?" all":""),title:n+" of "+a.length+" to-dos done",text:n+"/"+a.length},[])}
+// Repeating daily to-dos are one item with rep:[weekday numbers, 0=Sun], shown on those weekdays from x.key (its start) on.
+// x.dn holds the dates it was ticked off and x.skip the single dates removed. One-off to-dos keep x.done.
+function isRep(x){return !!(x.rep&&x.rep.length)}
+function tdShows(x,scope,k){
+  if(x.scope!==scope)return false;
+  if(isRep(x))return k>=x.key&&x.rep.indexOf(parse(k).getDay())>-1&&!(x.skip&&x.skip[k]);
+  return x.key===tdKey(scope,k)
+}
+function tdList(scope,k){return S.todos.filter(function(x){return tdShows(x,scope,k)})}
+function tdDone(x,k){return isRep(x)?!!(x.dn&&x.dn[k]):!!x.done}
+function tdSetDone(x,k,v){if(isRep(x)){x.dn=x.dn||{};if(v)x.dn[k]=1;else delete x.dn[k]}else x.done=v}
+var WD=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function repText(r){if(r.length===7)return "Every day";if(r.length===5&&r.join()==="1,2,3,4,5")return "Weekdays";if(r.length===2&&r.join()==="0,6")return "Weekends";return r.map(function(d){return WD[d].slice(0,3)}).join(", ")}
+function tdCount(k){var a=tdList("day",k);if(!a.length)return null;var n=a.filter(function(x){return tdDone(x,k)}).length;return h("span",{class:"tdc"+(n===a.length?" all":""),title:n+" of "+a.length+" to-dos done",text:n+"/"+a.length},[])}
 // To-do lists. Daily items belong to a day; weekly items to the week starting Sunday (the calendar's first column).
 var tdFocus=null;
-function todoList(box,scope,k,where){
-  var list=tdList(scope,k),nxt=scope==="week"?"next week":"the next day";
-  if(!list.length)box.appendChild(h("div",{class:"empty",text:scope==="week"?"Nothing on this week’s list yet.":"Nothing on this day’s list yet."}));
+// mode: "full" (tick, Edit and an add box), "check" (tick only: the day panel, where to-dos get checked off)
+// or "edit" (bullet, Edit and an add box: the To do panel, where the list is managed).
+function todoList(box,scope,k,where,mode){
+  mode=mode||"full";var tick=mode!=="edit",edit=mode!=="check";
+  var list=tdList(scope,k),day=tdKey(scope,k);
+  if(!list.length)box.appendChild(h("div",{class:"empty",text:mode==="check"?(scope==="week"?"No to-dos this week.":"No to-dos for this day. Add them in the To do panel."):scope==="week"?"Nothing on this week’s list yet.":"Nothing on this day’s list yet."}));
   list.forEach(function(x){
+    var dn=tdDone(x,day);
     box.appendChild(h("div",{class:"row"},[
-      h("button",{class:"tick"+(x.done?" on":""),style:"--c:var(--today)","aria-pressed":!!x.done,"aria-label":"Mark "+x.text+" done",text:x.done?"✓":"",onclick:function(){x.done=!x.done;save();render()}}),
-      h("div",{class:"grow"+(x.done?" done":""),text:x.text}),
-      x.done?null:h("button",{class:"x",title:"Move to "+nxt,"aria-label":"Move "+x.text+" to "+nxt,text:"→",onclick:function(){x.key=shift(x.key,scope==="week"?7:1);save();render()}}),
-      h("button",{class:"x","aria-label":"Remove "+x.text,text:"✕",onclick:function(){S.todos=S.todos.filter(function(y){return y!==x});save();render()}})]))
+      tick?h("button",{class:"tick"+(dn?" on":""),style:"--c:var(--today)","aria-pressed":dn,"aria-label":"Mark "+x.text+" done",text:dn?"✓":"",onclick:function(){tdSetDone(x,day,!dn);save();render()}}):h("span",{class:"bul",style:"--c:"+(dn?"var(--mute)":"var(--today)"),"aria-hidden":"true"}),
+      h("div",{class:"grow"},[h("div",{class:dn?"done":"",text:x.text}),isRep(x)?h("div",{class:"sub",text:"↻ "+repText(x.rep)}):null]),
+      edit?h("button",{class:"x","aria-label":"Edit "+x.text,text:"Edit",onclick:function(){tdEdit(x,scope,day)}}):null]))
   });
+  if(!edit)return;
   var inp=h("input",{type:"text",placeholder:scope==="week"?"Add a to-do for this week":"Add a to-do for this day","aria-label":scope==="week"?"New to-do for this week":"New to-do for this day"});
   function add(){var t=inp.value.trim();if(!t)return;S.todos.push({id:uidn(),text:t,scope:scope,key:tdKey(scope,k),done:false});tdFocus=where+scope;save();render()}
   inp.addEventListener("keydown",function(e){if(e.key==="Enter")add()});
   box.appendChild(h("div",{class:"add"},[inp,h("button",{type:"button",text:"Add",onclick:add})]));
   if(tdFocus===where+scope){tdFocus=null;setTimeout(function(){inp.focus()},0)}
 }
+// Edit pop-up for one to-do on one day (or week): rename, repeat on weekdays, move to the next day/week, or remove.
+// Rename and repeat apply on Save; Move and Remove act at once.
+function tdEdit(x,scope,k){
+  var dlg=$("tdlg"),box=$("tdbody"),wkly=scope==="week",rep=isRep(x)?x.rep.slice():[],txt=x.text;
+  function close(){dlg.close();save();render()}
+  function draw(){
+    box.textContent="";
+    var name=h("input",{type:"text",value:txt,"aria-label":"To-do",style:"width:100%"});
+    name.addEventListener("input",function(){txt=name.value});
+    box.appendChild(name);
+    if(!wkly){
+      box.appendChild(h("div",{class:"sub",style:"margin-top:14px",text:"Repeat on"}));
+      box.appendChild(h("div",{class:"add",style:"margin-top:6px",role:"group","aria-label":"Repeat on these days"},WD.map(function(n,d){var on=rep.indexOf(d)>-1;return h("button",{type:"button",class:"seg","aria-pressed":on,"aria-label":n,title:n,text:n.slice(0,2),onclick:function(){if(on)rep.splice(rep.indexOf(d),1);else rep.push(d);rep.sort();draw()}})})));
+      box.appendChild(h("div",{class:"add",style:"margin-top:6px"},[["Every day",[0,1,2,3,4,5,6]],["Weekdays",[1,2,3,4,5]],["Don’t repeat",[]]].map(function(p){return h("button",{type:"button",class:"x",style:"color:var(--today);font-weight:600;padding:2px 4px",text:p[0],onclick:function(){rep=p[1].slice();draw()}})})));
+      box.appendChild(h("div",{class:"sub",text:rep.length?"Repeats: "+repText(rep)+", starting "+parse(isRep(x)?x.key:k).toLocaleDateString(undefined,{month:"short",day:"numeric"})+".":"Doesn’t repeat. Just this day."}));
+    }
+    var acts=h("div",{class:"add",style:"margin-top:16px"});
+    if(!tdDone(x,k))acts.appendChild(h("button",{type:"button",text:wkly?"Move to next week":"Move to next day",onclick:function(){
+      if(isRep(x)){x.skip=x.skip||{};x.skip[k]=1;S.todos.push({id:uidn(),text:x.text,scope:"day",key:shift(k,1),done:false})}
+      else x.key=shift(x.key,wkly?7:1);
+      close()}}));
+    if(isRep(x)){
+      acts.appendChild(h("button",{type:"button",class:"slipb",text:"Remove this day",onclick:function(){x.skip=x.skip||{};x.skip[k]=1;close()}}));
+      acts.appendChild(h("button",{type:"button",class:"slipb",text:"Remove all repeats",onclick:function(){S.todos=S.todos.filter(function(y){return y!==x});close()}}));
+    }else acts.appendChild(h("button",{type:"button",class:"slipb",text:"Remove",onclick:function(){S.todos=S.todos.filter(function(y){return y!==x});close()}}));
+    box.appendChild(acts);
+    box.appendChild(h("div",{class:"dacts"},[h("button",{type:"button",text:"Cancel",onclick:function(){dlg.close()}}),h("button",{type:"button",class:"prim",text:"Save",onclick:function(){
+      var t=txt.trim();if(t)x.text=t;
+      if(!wkly){
+        if(rep.length&&!isRep(x)){x.dn={};if(x.done)x.dn[k]=1;delete x.done;x.key=k;x.rep=rep}
+        else if(rep.length)x.rep=rep;
+        else if(isRep(x)){x.done=!!(x.dn&&x.dn[k]);x.key=k;delete x.rep;delete x.dn;delete x.skip}
+      }
+      close()}})]));
+  }
+  draw();dlg.showModal();
+}
 function renderTodos(){
-  var box=$("todo");box.textContent="";
+  var box=$("todob");box.textContent="";
   // Month view keeps the Daily/Weekly tabs. Week and Day views show weekly to-dos in the main panel, so this one stays on the day.
   var tabs=VW==="month",scope=tabs?tdScope:"day";
   var sd=parse(sel),wd=parse(wk(sel)),we=new Date(wd);we.setDate(we.getDate()+6);var o={month:"short",day:"numeric"};
-  box.appendChild(h("div",{class:"head",style:"margin-bottom:4px"},[h("h2",{style:"margin:0",text:tabs?"To do":"To do today"}),tabs?h("div",{class:"add",style:"margin-top:0",role:"group","aria-label":"Daily or weekly list"},[["day","Daily"],["week","Weekly"]].map(function(x){return h("button",{type:"button",class:"seg","aria-pressed":tdScope===x[0],text:x[1],onclick:function(){tdScope=x[0];try{localStorage.setItem("hctd",x[0])}catch(e){}renderTodos()}})})):null]));
+  $("tdt").textContent=tabs?"To do":"To do today";
+  if(tabs)box.appendChild(h("div",{class:"add",style:"margin:0 0 6px",role:"group","aria-label":"Daily or weekly list"},[["day","Daily"],["week","Weekly"]].map(function(x){return h("button",{type:"button",class:"seg","aria-pressed":tdScope===x[0],text:x[1],onclick:function(){tdScope=x[0];try{localStorage.setItem("hctd",x[0])}catch(e){}renderTodos()}})})));
   box.appendChild(h("div",{class:"sub",text:scope==="week"?"Week of "+wd.toLocaleDateString(undefined,o)+" to "+we.toLocaleDateString(undefined,o):sd.toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"})}));
-  todoList(box,scope,sel,"side");
+  todoList(box,scope,sel,"side","edit");
 }
 // Views: Month (the calendar grid), Week and Day. The day panel and its to-dos stay visible in all three.
 var VW="month";try{VW=localStorage.getItem("hcview")||"month"}catch(e){}if(["month","week","day"].indexOf(VW)<0)VW="month";
 function weekDays(k){var s=wk(k),a=[];for(var i=0;i<7;i++)a.push(shift(s,i));return a}
-function marksEl(k){var ids=S.log[k]||[];return h("div",{class:"marks"},S.habits.filter(function(x){return ids.indexOf(x.id)>-1}).concat(S.metrics.filter(function(m){return hit(m,k)})).concat(S.breaks.filter(function(b){return bval(b.id,k)===0})).concat(S.breaks.filter(function(b){return bval(b.id,k)===1}).map(function(){return {color:"#e5484d"}})).map(function(x){return h("i",{style:"background:"+x.color})}))}
+// A perfect day: at least one goal logged and none missed. Goals left unlogged don't count against it.
+// Logged = a habit ticked off, a number entered, or a quit-habit marked clean or slipped.
+// Missed = a number off target or a slip. An unticked habit counts as not logged, not missed.
+function perfect(k){
+  var ids=S.log[k]||[],n=S.habits.filter(function(x){return ids.indexOf(x.id)>-1}).length;
+  for(var i=0;i<S.metrics.length;i++){var m=S.metrics[i];if(val(m.id,k)===undefined)continue;if(!hit(m,k))return false;n++}
+  for(i=0;i<S.breaks.length;i++){var b=bval(S.breaks[i].id,k);if(b===undefined)continue;if(b===1)return false;n++}
+  return n>0
+}
+// The bar under each day: one green segment per goal met that day, one red segment per slip.
+var MET="#39ff14",SLIP="#e5484d";
+function marksEl(k){var ids=S.log[k]||[],met=S.habits.filter(function(x){return ids.indexOf(x.id)>-1}).length+S.metrics.filter(function(m){return hit(m,k)}).length+S.breaks.filter(function(b){return bval(b.id,k)===0}).length,slip=S.breaks.filter(function(b){return bval(b.id,k)===1}).length,a=[];
+  for(var i=0;i<met;i++)a.push(h("i",{style:"background:"+MET}));for(i=0;i<slip;i++)a.push(h("i",{style:"background:"+SLIP}));
+  return h("div",{class:"marks"},a)}
 function goalRow(name,sub,dots,lead){return h("div",{class:"row"},[lead||null,h("div",{class:"grow"},[h("div",{text:name}),h("div",{class:"sub",text:sub})]),dots?h("div",{class:"dots","aria-hidden":"true"},dots.map(function(c){return h("i",{class:c==="miss"?"miss":"",style:c&&c!=="miss"?"background:"+c:""})})):null])}
 function dot(c){return h("span",{style:"width:10px;height:10px;border-radius:50%;flex:none;background:"+c,"aria-hidden":"true"})}
 // Due-date goals that fall in [from, to], plus any still open from before.
@@ -262,10 +361,10 @@ function renderWeek(){
   var el=$("vweek");el.textContent="";var days=weekDays(sel);
   var list=h("div",{class:"wkl"});
   days.forEach(function(k){
-    var d=parse(k),info=[valsEl(k),bEl(k)].filter(Boolean);
-    list.appendChild(h("button",{class:"wkd"+(k===sel?" sel":"")+(k===key(today)?" today":""),"aria-pressed":k===sel,"aria-label":d.toDateString(),onclick:function(){sel=k;render()}},[
+    var d=parse(k),info=[valsEl(k),bEl(k)].filter(Boolean),pf=perfect(k);
+    list.appendChild(h("button",{class:"wkd"+(k===sel?" sel":"")+(k===key(today)?" today":"")+(pf?" perfect":""),"aria-pressed":k===sel,"aria-label":d.toDateString()+(pf?", every logged goal met":""),onclick:function(){sel=k;render()}},[
       h("div",{class:"wkn"},[h("b",{text:d.toLocaleDateString(undefined,{weekday:"short"})}),h("span",{class:"n",text:d.getDate()})]),
-      h("div",{class:"grow"},(info.length?info:[h("div",{class:"sub",text:"Nothing logged"})]).concat([marksEl(k)])),
+      h("div",{class:"grow"},(info.length?info:[h("div",{class:"sub",text:"Nothing logged"})]).concat([pf?null:marksEl(k)])),
       tdCount(k)]))
   });
   el.appendChild(list);
@@ -278,21 +377,34 @@ function renderWeek(){
   if(!n)g.appendChild(h("div",{class:"empty",text:"No goals yet. Hit Add goals to start."}));
   el.appendChild(g);
 }
+// Logging rows for the selected day: habits to tick, numbers to enter, habits to quit marked clean or slipped.
+// bullets=true adds a bullet in front of rows that have no checkbox, so the Day view lines up as a list.
+function logList(box,bullets){
+  if(!bullets&&!(S.habits.length||S.metrics.length||S.breaks.length))box.appendChild(h("div",{class:"empty",text:"Nothing to log yet. Open Goals and hit Add goals to add one."}));
+  function bul(c){return bullets?h("span",{class:"bul",style:"--c:"+c,"aria-hidden":"true"}):null}
+  S.habits.forEach(function(x){
+    var on=done(x.id,sel);
+    box.appendChild(h("div",{class:"row"},[h("button",{class:"tick"+(on?" on":""),style:"--c:"+x.color,"aria-pressed":on,"aria-label":x.name,onclick:function(){toggle(x.id,sel)},text:on?"✓":""}),h("div",{class:"grow",text:x.name})]))
+  });
+  S.metrics.forEach(function(m){var v=val(m.id,sel),inp=h("input",{type:"number",inputmode:"decimal",min:0,value:v===undefined?"":v,"aria-label":m.name+" on this day",style:"width:90px"});inp.addEventListener("change",function(){var o=S.vals[sel]||{};if(inp.value==="")delete o[m.id];else o[m.id]=+inp.value;S.vals[sel]=o;save();render()});var st=v===undefined?"Not logged":hit(m,sel)?"On target":(m.mode==="max"?"Over by ":"Under by ")+fmt(Math.abs(v-m.target))+" "+m.unit;if(inRun(m,sel))st+=" · part of a 3+ day streak ★";box.appendChild(h("div",{class:"row"},[bul(m.color),h("div",{class:"grow"},[h("div",{text:(bullets&&m.emoji?m.emoji+" ":"")+m.name}),h("div",{class:"sub",text:goalText(m)+" · "+st})]),inp,h("span",{class:"sub",text:m.unit})]))});
+  S.breaks.forEach(function(b){var v=bval(b.id,sel);function set(x){var o=S.bl[sel]||{};if(o[b.id]===x)delete o[b.id];else o[b.id]=x;S.bl[sel]=o;save();render()}box.appendChild(h("div",{class:"row"},[bul(v===1?"#e5484d":v===0?"#12a594":"var(--mute)"),h("div",{class:"grow"},[h("div",{text:b.name}),h("div",{class:"sub",text:v===undefined?"Not logged":v===0?"Stayed clean":"Slipped"})]),h("button",{class:"pill clean","aria-pressed":v===0,text:"Stayed clean",onclick:function(){set(0)}}),h("button",{class:"pill slip","aria-pressed":v===1,text:"Slipped",onclick:function(){set(1)}})]))});
+}
+// Day view: the day's to-dos first, then its goals to log, each as a checklist.
 function renderDay(){
   var el=$("vday");el.textContent="";
-  var tot=S.habits.length+S.metrics.length+S.breaks.length,dn=S.habits.filter(function(x){return done(x.id,sel)}).length+S.metrics.filter(function(m){return hit(m,sel)}).length+S.breaks.filter(function(b){return bval(b.id,sel)===0}).length;
-  var td=tdList("day",sel),tdd=td.filter(function(x){return x.done}).length;
-  function stat(a,b,l){var p=b?Math.round(a/b*100):0;return h("div",{},[h("b",{text:a+" of "+b}),h("span",{class:"sub",text:l}),h("div",{class:"bar"},[h("b",{style:"width:"+p+"%"})])])}
-  el.appendChild(h("div",{class:"dsum"},[stat(dn,tot,"daily goals done"),stat(tdd,td.length,"to-dos done")]));
-  var g=h("div",{class:"vblk"},[h("h2",{text:"Goals due"})]);
-  if(!dueGoals(g,sel,sel))g.appendChild(h("div",{class:"empty",text:"No goals due on this day."}));
+  var t=h("div",{class:"dlist"},[h("h2",{text:"To do"})]);todoList(t,"day",sel,"dayv");el.appendChild(t);
+  var g=h("div",{class:"dlist vblk"},[h("h2",{text:"Goals"})]);
+  logList(g,true);
+  if(!dueGoals(g,sel,sel)&&!(S.habits.length||S.metrics.length||S.breaks.length))g.appendChild(h("div",{class:"empty",text:"No goals yet. Hit Add goals to start."}));
   el.appendChild(g);
-  var tw=h("div",{class:"vblk"},[h("h2",{text:"This week’s to-dos"})]);todoList(tw,"week",sel,"day");el.appendChild(tw);
+  var tw=h("div",{class:"dlist vblk"},[h("h2",{text:"This week’s to-dos"})]);todoList(tw,"week",sel,"day");el.appendChild(tw);
 }
 function renderViews(){
   var sw=$("vsw");sw.textContent="";
   [["month","Month"],["week","Week"],["day","Day"]].forEach(function(x){sw.appendChild(h("button",{type:"button",class:"seg","aria-pressed":VW===x[0],text:x[1],onclick:function(){VW=x[0];try{localStorage.setItem("hcview",VW)}catch(e){}var s0=parse(sel);V={y:s0.getFullYear(),m:s0.getMonth()};render()}}))});
   $("vmonth").hidden=VW!=="month";$("vweek").hidden=VW!=="week";$("vday").hidden=VW!=="day";$("shw").hidden=VW!=="month";
+  // Day view already lists the day's to-dos and goals, so the side panel doesn't repeat them.
+  $("dayp").hidden=VW==="day";$("todo").hidden=VW==="day";
   $("prev").setAttribute("aria-label","Previous "+VW);$("next").setAttribute("aria-label","Next "+VW);
   var o={month:"short",day:"numeric"};
   if(VW==="week"){var ds=weekDays(sel);$("mt").textContent=parse(ds[0]).toLocaleDateString(undefined,o)+" – "+parse(ds[6]).toLocaleDateString(undefined,o);renderWeek()}
@@ -311,24 +423,23 @@ function render(){
   var g=$("grid");g.textContent="";
   var first=new Date(V.y,V.m,1),start=new Date(V.y,V.m,1-first.getDay());
   for(var i=0;i<42;i++){
-    var d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),k=key(d),ids=S.log[k]||[];
+    var d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),k=key(d);
     if(i>=35&&d.getMonth()!==V.m)break;
     var star=S.metrics.some(function(m){return inRun(m,k)})||S.breaks.some(function(b){return binRun(b,k)});
-    var marks=h("div",{class:"marks"},S.habits.filter(function(x){return ids.indexOf(x.id)>-1}).concat(S.metrics.filter(function(m){return hit(m,k)})).concat(S.breaks.filter(function(b){return bval(b.id,k)===0})).concat(S.breaks.filter(function(b){return bval(b.id,k)===1}).map(function(){return {color:"#e5484d"}})).map(function(x){return h("i",{style:"background:"+x.color})}));
-    var c=h("button",{class:"cell"+(showNum?" num":"")+(d.getMonth()!==V.m?" out":"")+(k===key(today)?" today":"")+(k===sel?" sel":""),"aria-label":d.toDateString(),"aria-pressed":k===sel,onclick:(function(k){return function(){sel=k;render()}})(k)},[h("span",{class:"top"},[h("span",{class:"n",text:d.getDate()}),h("span",{style:"display:flex;gap:4px;align-items:center"},[tdCount(k),star?h("span",{class:"star",title:"3+ day streak",text:"★"}):null])]),showNum?valsEl(k):null,showNum?bEl(k):null,marks]);
+    var pf=perfect(k),marks=pf?null:marksEl(k);
+    var c=h("button",{class:"cell"+(showNum?" num":"")+(d.getMonth()!==V.m?" out":"")+(k===key(today)?" today":"")+(k===sel?" sel":"")+(pf?" perfect":""),"aria-label":d.toDateString()+(pf?", every logged goal met":""),"aria-pressed":k===sel,onclick:(function(k){return function(){sel=k;render()}})(k)},[h("span",{class:"top"},[h("span",{class:"n",text:d.getDate()}),h("span",{style:"display:flex;gap:4px;align-items:center"},[tdCount(k),star?h("span",{class:"star",title:"3+ day streak",text:"★"}):null])]),showNum?valsEl(k):null,showNum?bEl(k):null,marks]);
     g.appendChild(c)
   }
   var sd=parse(sel);
   $("dt").textContent=sd.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
   var day=$("day");day.textContent="";
-  if(!(S.habits.length||S.metrics.length||S.breaks.length))day.appendChild(h("div",{class:"empty",text:"Nothing to log yet. Hit Add goals below to add one."}));
-  S.habits.forEach(function(x){
-    var on=done(x.id,sel);
-    day.appendChild(h("div",{class:"row"},[h("button",{class:"tick"+(on?" on":""),style:"--c:"+x.color,"aria-pressed":on,"aria-label":x.name,onclick:function(){toggle(x.id,sel)},text:on?"✓":""}),h("div",{class:"grow",text:x.name})]))
-  });
-  S.metrics.forEach(function(m){var v=val(m.id,sel),inp=h("input",{type:"number",inputmode:"decimal",min:0,value:v===undefined?"":v,"aria-label":m.name+" on this day",style:"width:90px"});inp.addEventListener("change",function(){var o=S.vals[sel]||{};if(inp.value==="")delete o[m.id];else o[m.id]=+inp.value;S.vals[sel]=o;save();render()});var st=v===undefined?"Not logged":hit(m,sel)?"On target":(m.mode==="max"?"Over by ":"Under by ")+fmt(Math.abs(v-m.target))+" "+m.unit;if(inRun(m,sel))st+=" · part of a 3+ day streak ★";day.appendChild(h("div",{class:"row"},[h("div",{class:"grow"},[h("div",{text:m.name}),h("div",{class:"sub",text:goalText(m)+" · "+st})]),inp,h("span",{class:"sub",text:m.unit})]))});
-  S.breaks.forEach(function(b){var v=bval(b.id,sel);function set(x){var o=S.bl[sel]||{};if(o[b.id]===x)delete o[b.id];else o[b.id]=x;S.bl[sel]=o;save();render()}day.appendChild(h("div",{class:"row"},[h("div",{class:"grow"},[h("div",{text:b.name}),h("div",{class:"sub",text:v===undefined?"Not logged":v===0?"Stayed clean":"Slipped"})]),h("button",{class:"pill clean","aria-pressed":v===0,text:"Stayed clean",onclick:function(){set(0)}}),h("button",{class:"pill slip","aria-pressed":v===1,text:"Slipped",onclick:function(){set(1)}})]))});
-  S.goals.filter(function(q){return q.due===sel&&!q.done}).forEach(function(q){day.appendChild(h("div",{class:"row"},[h("div",{class:"grow",text:"Goal due: "+q.title})]))});
+  // The day panel is where the day gets logged: its to-dos to check off, then its goals to log.
+  // The To do and Goals panels below are for adding and editing.
+  var td=h("div",{class:"dsec"},[h("h3",{text:"To do"})]);todoList(td,"day",sel,"dayp","check");day.appendChild(td);
+  if(tdList("week",sel).length){var tw=h("div",{class:"dsec"},[h("h3",{text:"This week"})]);todoList(tw,"week",sel,"dayp","check");day.appendChild(tw)}
+  var gl=h("div",{class:"dsec"},[h("h3",{text:"Goals"})]);logList(gl,true);
+  if(!dueGoals(gl,sel,sel)&&!(S.habits.length||S.metrics.length||S.breaks.length))gl.appendChild(h("div",{class:"empty",text:"No goals yet. Open Goals and hit Add goals."}));
+  day.appendChild(gl);
   var hb=$("habits");hb.textContent="";
   S.habits.forEach(function(x){
     var rm=h("button",{class:"x","aria-label":"Remove "+x.name,text:"Remove",onclick:function(){if(rm.dataset.s){S.habits=S.habits.filter(function(y){return y.id!==x.id});save();render()}else{rm.dataset.s=1;rm.textContent="Sure?"}}});
@@ -491,6 +602,21 @@ function thRender(){var l=$("thl");l.textContent="";THEMES.forEach(function(t){l
 $("clr").onclick=function(){$("thm").showModal();thRender()};$("thdone").onclick=function(){$("thm").close()};
 applyTheme();
 $("stp").onclick=function(){openSetup(false)};
+// Options menu: opens from the ⋯ button, closes after picking an item, on a click outside, or with Escape.
+function menu(open){$("mbtn").setAttribute("aria-expanded",open);$("mlist").hidden=!open}
+$("mbtn").addEventListener("click",function(e){e.stopPropagation();menu($("mlist").hidden)});
+$("mlist").addEventListener("click",function(e){if(e.target.closest("button"))menu(false)});
+document.addEventListener("click",function(e){if(!$("mlist").hidden&&!e.target.closest(".menu"))menu(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("mlist").hidden){menu(false);$("mbtn").focus()}});
+// Side panels: the day panel starts open, the others minimized. Opening or closing one is remembered on this device.
+var FOLD={},FOLD0={dayp:true};try{FOLD=JSON.parse(localStorage.getItem("hcfold")||"{}")||{}}catch(e){}
+[].forEach.call(document.querySelectorAll(".fold"),function(sec){
+  var b=sec.querySelector(".fh button"),body=$(b.getAttribute("aria-controls"));
+  function isOpen(){return sec.id in FOLD?!!FOLD[sec.id]:!!FOLD0[sec.id]}
+  function set(open){b.setAttribute("aria-expanded",open);body.hidden=!open}
+  set(isOpen());
+  b.onclick=function(){FOLD[sec.id]=!isOpen();try{localStorage.setItem("hcfold",JSON.stringify(FOLD))}catch(e){}set(FOLD[sec.id])};
+});
 var dw=$("dow");["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(function(n){dw.appendChild(h("div",{text:n}))});
 // ---- Accounts (local to this device) ----
 // Accounts live in "cb-accounts" as {id:{name,salt,hash,legacy}}. Passwords are stored only as salted PBKDF2 hashes.
@@ -556,7 +682,7 @@ function boot(id){
   var guest=id===null;
   USER=guest?{name:"Guest",guest:true}:ACC[id];LS=guest?"habit-cal-guest":LS0+":"+id;var legacy=!!USER.legacy;
   $("login").hidden=true;document.body.classList.remove("locked");
-  $("out").textContent=guest?"Log in":"Switch account";
+  $("out").textContent=guest?"👤 Log in":"👤 Switch account";
   $("out").title=guest?"Using as guest. Log in or create an account.":"Logged in as "+USER.name+". Log out to use another account.";
   try{var raw=localStorage.getItem(LS);if(!raw&&legacy&&(raw=localStorage.getItem(LS0))){if(adopt(raw))save()}else if(raw)adopt(raw)}catch(e){}
   render();
