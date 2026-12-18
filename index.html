@@ -120,11 +120,55 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
 #todo .head .add{flex:none}
 .dlist h2{margin-bottom:2px}
 .slipb{color:#e5484d}
+/* Weekly score cards */
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.scard{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.scard h3{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.srow,.stot{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:14px}.srow .grow{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow b,.stot b{width:44px;text-align:right}
+.stot{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:700}.stot b{font-size:17px}
+.good{color:#12a594}.ok{color:#e5a00d}.low{color:#e5484d}
+/* Day view bars: plain until logged, neon green when done or on target, red when off target or slipped */
+.bigbar{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;margin:0 0 8px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg);text-align:left;font-size:17px;transition:background .15s}
+.bigbar .bt{font-weight:600}
+.dbars .bigbar{min-height:52px;padding:10px 12px;font-size:16px;gap:10px}.dbars .bigbar input{width:80px;font-size:16px;padding:6px 8px}.dbars .bbtn{padding:6px 9px}.bigbar .bs{font-size:13px;opacity:.75}
+.bigbar.ok{background:#39ff14;border-color:#39ff14;color:#0b1a05}
+.bigbar.bad{background:#e5484d;border-color:#e5484d;color:#fff}
+.bigbar input{width:96px;font-size:17px;padding:8px 10px}
+.bigbar.ok input,.bigbar.bad input{background:rgba(255,255,255,.9);color:#111;border-color:transparent}
+.bmark{width:28px;height:28px;flex:none;display:grid;place-items:center;border:2px solid var(--line);border-radius:50%;font-weight:800}
+.bigbar.ok .bmark{border-color:#0b1a05}
+.bbtn{padding:8px 12px;border-radius:10px;font-weight:600}.bigbar.ok .bbtn,.bigbar.bad .bbtn{border-color:currentColor}
+.bbtn[aria-pressed="true"]{background:rgba(255,255,255,.35)}
+/* Personal / Shared switch and shared calendars */
+#left[hidden],#side[hidden],#shhome[hidden]{display:none}
+#left{display:grid;gap:16px;align-content:start;min-width:0}
+#calbar{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#calbar .seg{flex:none;min-width:120px;padding:8px 18px;border-radius:999px;font-weight:600}
+#calbar select{padding:8px 10px;border-radius:999px;max-width:260px}
+.badge{display:inline-block;min-width:18px;margin-left:6px;padding:0 5px;border-radius:9px;background:#e5484d;color:#fff;font-size:12px;line-height:18px;text-align:center}
+#shhome{grid-column:1/-1;max-width:640px;width:100%;justify-self:center;display:grid;gap:14px}
+#shhome h2{margin:6px 0 0}
+.shrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.shrow:first-of-type{border-top:0}
+.danger{color:#e5484d}
+.who{align-items:center;margin-top:8px;gap:6px}.who .sub{margin-right:2px}
+.chip{border-radius:999px;padding:4px 12px;font-size:14px}.chip[aria-pressed="true"]{background:var(--today);color:#fff;border-color:var(--today)}
+.whoe{display:block;padding:2px 0;font-size:12.5px;color:var(--today);text-align:left}
+.wkchev{flex:none;font-size:22px;line-height:1;opacity:.7;transform:rotate(0);transition:transform .15s}.wkchev.open{transform:rotate(90deg)}
+.wkdrop{margin:0 0 6px 18px;padding:2px 0 2px 12px;border-left:3px solid var(--today)}
+.msh{margin-left:auto;display:flex;gap:10px;font-size:13px;font-weight:700;white-space:nowrap}
+.bar b.bg-good{background:#12a594}.bar b.bg-ok{background:#e5a00d}.bar b.bg-low{background:#e5484d}
 .dsec h3{margin:14px 0 2px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}.dsec:first-child h3{margin-top:0}
 /* Perfect day: every logged goal met. Neon green with dark text; the selected day gets a dark ring instead of its usual fill. */
 .cell.perfect,.wkd.perfect{background:#39ff14;border-color:#39ff14;color:#0b1a05}
 .cell.perfect .n,.cell.perfect .star,.cell.perfect .tdc,.wkd.perfect .n,.wkd.perfect .wkn b,.wkd.perfect .sub,.wkd.perfect .tdc{color:inherit;opacity:1}
 .cell.perfect.sel,.wkd.perfect.sel{box-shadow:inset 0 0 0 3px #0b1a05}
+/* To-do rank number; .grab is the drag handle version */
+.tdn{width:26px;height:26px;flex:none;display:grid;place-items:center;border-radius:8px;font-weight:700;font-size:13px;color:var(--today);font-variant-numeric:tabular-nums}
+.tdn.dn{color:var(--mute)}
+button.tdn{padding:0;border:0;background:none;cursor:grab;touch-action:none;user-select:none}
+button.tdn:hover{background:var(--bg)}
+.row.drag{opacity:.55}.row.drag button.tdn{cursor:grabbing}
 .bul{width:26px;height:26px;flex:none;display:grid;place-items:center}.bul:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
 :root[data-accent="forest"]{--bg:#eef4f0;--panel:#fff;--line:#d5e3da;--sel:#1d3a2c;--today:#1f8a5b}
 @media (prefers-color-scheme:dark){:root[data-accent="forest"]:not([data-theme="light"]){--bg:#0f1813;--panel:#16231c;--line:#26392e;--sel:#e3efe8;--today:#4cc38a}}
@@ -157,6 +201,9 @@ body.locked main{display:none}
 <body class="locked">
 <div id="login"></div>
 <main>
+<div id="calbar" role="group" aria-label="Calendar"></div>
+<section id="shhome" hidden></section>
+<div id="left">
 <section id="cal">
   <div class="toprow"><div class="add vsw" id="vsw" role="group" aria-label="View"></div>
     <div class="menu"><button type="button" id="mbtn" aria-label="Options" title="Options" aria-expanded="false" aria-controls="mlist">⋯</button>
@@ -164,9 +211,18 @@ body.locked main{display:none}
   <div class="head"><h1 id="mt"></h1><div><button id="prev" aria-label="Previous month">‹</button> <button id="tod">Today</button> <button id="next" aria-label="Next month">›</button></div></div>
   <div id="vmonth"><div class="dow" id="dow"></div><div class="grid" id="grid"></div></div><div id="vweek" hidden></div><div id="vday" hidden></div>
 </section>
-<div id="side">
   <section id="dayp" class="fold"><h2 class="fh"><button type="button" aria-controls="dayb"><span id="dt"></span><span class="chev" aria-hidden="true"></span></button></h2>
     <div class="fb" id="dayb"><div id="day"></div></div></section>
+</div>
+<div id="side">
+  <section id="dscore" class="fold"><h2 class="fh"><button type="button" aria-controls="dscoreb"><span>Daily score</span><span class="msh" id="dsh"></span><span class="chev" aria-hidden="true"></span></button></h2>
+    <div class="fb" id="dscoreb"></div></section>
+  <section id="wscore" class="fold"><h2 class="fh"><button type="button" aria-controls="wscoreb"><span>Weekly score</span><span class="msh" id="wsh"></span><span class="chev" aria-hidden="true"></span></button></h2>
+    <div class="fb" id="wscoreb"></div></section>
+  <section id="mscore" class="fold"><h2 class="fh"><button type="button" aria-controls="mscoreb"><span id="mst">Monthly score</span><span class="msh" id="msh"></span><span class="chev" aria-hidden="true"></span></button></h2>
+    <div class="fb" id="mscoreb"></div></section>
+  <section id="memb" class="fold" hidden><h2 class="fh"><button type="button" aria-controls="membb"><span id="membt">Members</span><span class="msh" id="mbh"></span><span class="chev" aria-hidden="true"></span></button></h2>
+    <div class="fb" id="membb"></div></section>
   <section id="todo" class="fold" aria-label="To-do list"><h2 class="fh"><button type="button" aria-controls="todob"><span id="tdt">To do</span><span class="chev" aria-hidden="true"></span></button></h2>
     <div class="fb" id="todob"></div></section>
   <section id="trk" class="fold"><h2 class="fh"><button type="button" aria-controls="trkb"><span>Goals</span><span class="chev" aria-hidden="true"></span></button></h2>
@@ -225,14 +281,49 @@ function shift(k,n){var d=parse(k);d.setDate(d.getDate()+n);return key(d)}
 function inRun(m,k){if(!hit(m,k))return false;var n=1,a=k;while(hit(m,a=shift(a,-1)))n++;a=k;while(hit(m,a=shift(a,1)))n++;return n>=3}
 function mstreak(m){var k=key(today);if(val(m.id,k)===undefined)k=shift(k,-1);var n=0;while(hit(m,k)){n++;k=shift(k,-1)}return n}
 function mbest(m){var ks=Object.keys(S.vals).filter(function(k){return val(m.id,k)!==undefined}).sort();if(!ks.length)return 0;var best=0,run=0,k=ks[0],end=key(today);while(k<=end){if(hit(m,k)){run++;if(run>best)best=run}else run=0;k=shift(k,1)}return best}
-function valsEl(k){var items=S.metrics.filter(function(m){return val(m.id,k)!==undefined});if(!items.length)return null;return h("div",{class:"vals"},items.map(function(m){var ok=hit(m,k);return h("span",{class:"v"+(ok?"":" miss"),title:m.name+": "+goalText(m)},[m.emoji?h("span",{class:"em",text:m.emoji+" "}):null,document.createTextNode(fmt(val(m.id,k))),h("span",{class:"u",text:" "+m.unit})])}))}
-function emo(m){var i=h("input",{type:"text",maxlength:4,value:m.emoji||"","aria-label":"Emoji for "+m.name,placeholder:"😀",style:"width:48px;text-align:center;flex:none"});i.addEventListener("change",function(){m.emoji=i.value.trim();save();render()});return i}
+function valsEl(k){var items=S.metrics.filter(function(m){return val(m.id,k)!==undefined});if(!items.length)return null;return h("div",{class:"vals"},items.map(function(m){var ok=hit(m,k);return h("span",{class:"v"+(ok?"":" miss"),title:m.name+": "+goalText(m)},[mIcon(m)?h("span",{class:"em",text:mIcon(m)+" "}):null,document.createTextNode(fmt(val(m.id,k))),h("span",{class:"u",text:" "+m.unit})])}))}
+function emo(m){var i=h("input",{type:"text",maxlength:4,value:m.emoji||"","aria-label":"Emoji for "+m.name,placeholder:autoIcon(m.name)||"😀",style:"width:48px;text-align:center;flex:none"});i.addEventListener("change",function(){m.emoji=i.value.trim();save();render()});return i}
 function bval(bid,k){var o=S.bl[k];return o&&(o[bid]===0||o[bid]===1)?o[bid]:undefined}
 function binRun(b,k){if(bval(b.id,k)!==0)return false;var n=1,a=k;while(bval(b.id,a=shift(a,-1))===0)n++;a=k;while(bval(b.id,a=shift(a,1))===0)n++;return n>=3}
 function bstreak(b){var k=key(today);if(bval(b.id,k)===undefined)k=shift(k,-1);var n=0;while(bval(b.id,k)===0){n++;k=shift(k,-1)}return n}
 function bbest(b){var ks=Object.keys(S.bl).filter(function(k){return bval(b.id,k)!==undefined}).sort();if(!ks.length)return 0;var best=0,run=0,k=ks[0],end=key(today);while(k<=end){if(bval(b.id,k)===0){run++;if(run>best)best=run}else run=0;k=shift(k,1)}return best}
 function bstats(b){var tot=0,last="";Object.keys(S.bl).filter(function(k){return bval(b.id,k)!==undefined}).sort().forEach(function(k){if(bval(b.id,k)===0)tot++;else last=k});return {tot:tot,last:last}}
-function bEl(k){var items=S.breaks.filter(function(b){return bval(b.id,k)!==undefined});if(!items.length)return null;return h("div",{class:"vals"},items.map(function(b){var c=bval(b.id,k)===0;return h("span",{class:"v"+(c?"":" miss"),title:b.name},[document.createTextNode(c?(b.emoji||"✓"):"✗"),h("span",{class:"u",text:c?" Clean":" Slipped"})])}))}
+function bEl(k){var items=S.breaks.filter(function(b){return bval(b.id,k)!==undefined});if(!items.length)return null;return h("div",{class:"vals"},items.map(function(b){var c=bval(b.id,k)===0;return h("span",{class:"v"+(c?"":" miss"),title:b.name},[document.createTextNode(c?bIcon(b):"✗"),h("span",{class:"u",text:c?" Clean":" Slipped"})])}))}
+// Auto icons: the first keyword that matches a goal's or to-do's name picks its icon. More specific entries come first.
+// Matches start at a word boundary, so "run" matches "running" but not "brunch".
+var ICONS=[
+  [/\b(smok|cig|vap|nicotine)/,"🚭"],[/\b(alcohol|beer|wine|liquor|booze)/,"🍺"],[/\b(sugar|candy|sweets|soda|dessert)/,"🍬"],
+  [/\b(coffee|caffeine)/,"☕"],[/\b(social media|tiktok|instagram|screen ?time|doomscroll|youtube)/,"📱"],[/\b(gaming|video ?games?)\b/,"🎮"],
+  [/\b(plants?|garden)/,"🪴"],[/\b(water|hydrat)/,"💧"],
+  [/\b(walk the dog|dog)\b/,"🐕"],[/\bcats?\b/,"🐈"],[/\b(walk|steps)/,"🚶"],
+  [/\b(gym|work ?out|lift|weights?\b|dumbbell|bench|squat|deadlift|strength)/,"🏋️"],[/\b(run|jog|marathon|\d+k\b)/,"🏃"],
+  [/\b(yoga|stretch|meditat|mindful)/,"🧘"],[/\b(swim)/,"🏊"],[/\b(bike|cycl|spin)/,"🚴"],[/\b(hike|hiking)/,"🥾"],
+  [/\b(exercise|train|cardio|sport)/,"💪"],
+  [/\b(calorie|cals?\b)/,"🔥"],[/\bprotein/,"🍗"],[/\b(fruit|veg|salad)/,"🥗"],[/\b(cook|bake|recipe)/,"🍳"],[/\b(meal|eat|dinner|lunch|breakfast|food)/,"🍽️"],
+  [/\b(grocer|shopping|buy)/,"🛒"],[/\blaundry/,"🧺"],[/\b(clean|tidy|vacuum|dust|mop|dishes)/,"🧹"],[/\b(trash|garbage|recycl)/,"🗑️"],
+  [/\b(travel|trip|flights?|vacation|pack)\b/,"✈️"],[/\b(read|book|pages?\b|novel)/,"📚"],[/\b(journal|diary|write|writing)/,"✍️"],[/\b(study|homework|class|exam|lecture|course)/,"🎓"],
+  [/\b(learn|language|spanish|french|duolingo)/,"🗣️"],[/\b(guitar)/,"🎸"],[/\b(piano)/,"🎹"],[/\b(music|sing|practice)/,"🎵"],[/\b(draw|paint|sketch|art)\b/,"🎨"],
+  [/\b(dentist|teeth|floss|brush)/,"🦷"],[/\b(doctor|checkup|clinic)/,"🩺"],[/\b(medicine|meds|pill|vitamin)/,"💊"],
+  [/\b(code|coding|program)/,"💻"],[/\b(email|inbox)/,"📧"],[/\b(meeting|appointment)/,"📅"],[/\b(call|phone|text)\b/,"📞"],[/\b(work|job|office|project)/,"💼"],
+  [/\b(sleep|bed|nap)/,"😴"],[/\b(shower|bath|skincare)/,"🚿"],
+  [/\b(weigh|lbs|pounds)/,"⚖️"],[/\b(money|budget|save|saving|invest)/,"💰"],[/\b(bill|rent|pay|tax)/,"🧾"],
+  [/\b(car|oil change|gas)\b/,"🚗"],[/\b(birthday|gift|present|party)/,"🎁"],[/\b(pray|church|bible)/,"🙏"],
+  [/\b(mom|dad|family|kids|parents)\b/,"👪"],[/\b(friend|date)\b/,"🫶"]
+];
+function autoIcon(t){t=(t||"").toLowerCase();for(var i=0;i<ICONS.length;i++)if(ICONS[i][0].test(t))return ICONS[i][1];return ""}
+// Icon for each kind of item. A tracker's own emoji wins; a quit-habit's generic 🚫 gives way to a better match.
+function hIcon(x){return autoIcon(x.name)}
+function mIcon(m){return m.emoji||autoIcon(m.name)}
+function bIcon(b){return b.emoji&&b.emoji!=="🚫"?b.emoji:(autoIcon(b.name)||"🚫")}
+function gIcon(q){return autoIcon(q.title)}
+// A due-date goal can have a number target ("Lose 40 lbs"): amt is how far along it is, and progress stays the matching percent.
+function gRaw(q){return q.target>0?Math.max(0,Math.min(100,Math.round((q.amt||0)/q.target*100))):(q.progress||0)}
+function gPct(q){return q.done?100:gRaw(q)}
+function gProg(q){var p=gPct(q);return q.target>0?fmt(q.amt||0)+"/"+fmt(q.target)+(q.unit?" "+q.unit:"")+" · "+p+"%":p+"%"}
+function gSet(q,n){if(q.target>0){q.amt=n;q.progress=gRaw(q);if(n>=q.target)q.done=true}else{q.progress=n;if(n===100)q.done=true}}
+function gDone(q){q.done=!q.done;if(q.done){q.progress=100;if(q.target>0&&(q.amt||0)<q.target)q.amt=q.target}}
+function tIcon(x){return autoIcon(x.text)}
+function lbl(ic,t){return ic?ic+" "+t:t}
 function goalText(m){return (m.mode==="max"?"At most ":"At least ")+fmt(m.target)+" "+m.unit}
 function save(){
   var s=JSON.stringify(S);
@@ -243,6 +334,20 @@ function adopt(raw){try{var p=JSON.parse(raw);if(p&&p.habits){S=p;S.goals=p.goal
 function toggle(hid,k){var a=S.log[k]||[],i=a.indexOf(hid);if(i>-1)a.splice(i,1);else a.push(hid);S.log[k]=a;save();render()}
 // To-do list: daily items belong to a day, weekly items to the week starting Sunday (the calendar's first column).
 var tdScope="day";try{tdScope=localStorage.getItem("hctd")==="week"?"week":"day"}catch(e){}
+// Habits are daily, or a count per week or month ("Gym 3 times a week"). Check-offs are logged on days either way;
+// a weekly or monthly habit is met once enough days in its week (Sunday start) or calendar month are checked.
+var PER={day:["Daily","day"],week:["Weekly","week"],month:["Monthly","month"]};
+function hPer(x){return x.per==="week"||x.per==="month"?x.per:"day"}
+function hTimes(x){return Math.max(1,x.times||1)}
+function pDays(per,k){if(per==="day")return [k];if(per==="week")return weekDays(k);var a=[],d=k.slice(0,8)+"01";while(d.slice(0,7)===k.slice(0,7)){a.push(d);d=shift(d,1)}return a}
+function pPrev(per,k){return per==="week"?shift(wk(k),-7):per==="month"?shift(k.slice(0,8)+"01",-1):shift(k,-1)}
+function hCount(x,k){return pDays(hPer(x),k).filter(function(d){return done(x.id,d)}).length}
+function hMet(x,k){return hCount(x,k)>=hTimes(x)}
+function hGoal(x){var p=hPer(x);return p==="day"?"Every day":hTimes(x)+(hTimes(x)===1?" time":" times")+" a "+p}
+function hNow(x,k){var p=hPer(x);return Math.min(hCount(x,k),hTimes(x))+"/"+hTimes(x)+" this "+p}
+// Streak in periods: the current one counts once it's met, otherwise counting starts from the one before.
+function hStreak(x){var p=hPer(x);if(p==="day")return streak(x.id);var k=key(today);if(!hMet(x,k))k=pPrev(p,k);var n=0;while(n<1000&&hMet(x,k)){n++;k=pPrev(p,k)}return n}
+function hInfo(x){var p=hPer(x),s=hStreak(x);if(p==="day")return s+"-day streak, "+rate(x.id)+"% of the last 30 days";return hGoal(x)+" · "+hNow(x,key(today))+" · "+s+"-"+p+" streak"}
 function wk(k){var d=parse(k);d.setDate(d.getDate()-d.getDay());return key(d)}
 function tdKey(scope,k){return scope==="week"?wk(k):k}
 // Repeating daily to-dos are one item with rep:[weekday numbers, 0=Sun], shown on those weekdays from x.key (its start) on.
@@ -254,37 +359,121 @@ function tdShows(x,scope,k){
   return x.key===tdKey(scope,k)
 }
 function tdList(scope,k){return S.todos.filter(function(x){return tdShows(x,scope,k)})}
-function tdDone(x,k){return isRep(x)?!!(x.dn&&x.dn[k]):!!x.done}
-function tdSetDone(x,k,v){if(isRep(x)){x.dn=x.dn||{};if(v)x.dn[k]=1;else delete x.dn[k]}else x.done=v}
+// A to-do with hid is a weekly habit put on the to-do list: it has no done state of its own, it reads and
+// writes the habit's check-off for that day, so ticking either one ticks both.
+function tdDone(x,k){if(x.hid)return done(x.hid,k);return isRep(x)?!!(x.dn&&x.dn[k]):!!x.done}
+function tdSetDone(x,k,v){if(x.hid){if(done(x.hid,k)!==!!v){var a=S.log[k]||[];if(v)a.push(x.hid);else a.splice(a.indexOf(x.hid),1);S.log[k]=a}return}
+  if(isRep(x)){x.dn=x.dn||{};if(v)x.dn[k]=1;else delete x.dn[k]}else x.done=v}
+// The repeating to-do a weekly habit has on the to-do list, if any.
+function hTodo(x){return S.todos.filter(function(t){return t.hid===x.id&&isRep(t)})[0]||null}
+// Days to suggest for a habit done n times a week: spread out, starting Monday.
+function hDays(n){return [[1],[1],[2,4],[1,3,5],[1,2,4,5],[1,2,3,4,5],[1,2,3,4,5,6],[0,1,2,3,4,5,6]][Math.min(7,Math.max(1,n||1))].slice()}
+// After a habit is saved: v.td says whether it goes on the to-do list and v.tdd on which weekdays. Only weekly habits can.
+function hSyncTodo(x,v){
+  var t=hTodo(x),days=hPer(x)==="week"&&v.td&&v.tdd?v.tdd.slice().sort():[];
+  if(!days.length){if(t)S.todos=S.todos.filter(function(y){return y!==t});return}
+  if(t){t.rep=days;t.text=x.name;t.who=x.who}
+  else S.todos.push({id:uidn(),text:x.name,scope:"day",key:key(today),rep:days,hid:x.id,who:x.who});
+}
 var WD=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 function repText(r){if(r.length===7)return "Every day";if(r.length===5&&r.join()==="1,2,3,4,5")return "Weekdays";if(r.length===2&&r.join()==="0,6")return "Weekends";return r.map(function(d){return WD[d].slice(0,3)}).join(", ")}
 function tdCount(k){var a=tdList("day",k);if(!a.length)return null;var n=a.filter(function(x){return tdDone(x,k)}).length;return h("span",{class:"tdc"+(n===a.length?" all":""),title:n+" of "+a.length+" to-dos done",text:n+"/"+a.length},[])}
 // To-do lists. Daily items belong to a day; weekly items to the week starting Sunday (the calendar's first column).
 var tdFocus=null;
+// ---- Who's responsible (shared calendars only) ----
+// Goals and to-dos in a shared calendar carry who:[account ids]. New items default to the person making them.
+// Personal calendars never show any of this.
+function shCal(){return CUR&&CUR!=="home"?SH.get(CUR):null}
+function wsel(a){return shCal()&&a&&a.length?a.slice():undefined}
+function whoIds(x){var c=shCal();return c?(x.who||[]).filter(function(u){return c.members.indexOf(u)>-1}):[]}
+function whoText(x){var c=shCal();if(!c)return "";var w=whoIds(x);if(!w.length)return "👤 No one yet";if(w.length===c.members.length&&w.length>1)return "👥 Everyone";return "👤 "+w.map(function(u){return u===UID?"You":uname(u)}).join(", ")}
+function joinSub(){return [].slice.call(arguments).filter(Boolean).join(" · ")}
+// Chips for picking who's responsible. sel is changed in place; at least one person always stays picked.
+function whoBox(sel){
+  var c=shCal();if(!c)return null;var wrap=h("div",{});
+  function draw(){
+    wrap.textContent="";var all=c.members.every(function(u){return sel.indexOf(u)>-1});
+    var row=h("div",{class:"add who",role:"group","aria-label":"Who’s responsible"},[h("span",{class:"sub",text:"Who’s responsible:"})]);
+    c.members.forEach(function(u){var on=sel.indexOf(u)>-1;row.appendChild(h("button",{type:"button",class:"chip","aria-pressed":on,text:u===UID?"Me":uname(u),onclick:function(){if(on){if(sel.length>1)sel.splice(sel.indexOf(u),1)}else sel.push(u);draw()}}))});
+    if(c.members.length>1)row.appendChild(h("button",{type:"button",class:"chip","aria-pressed":all,text:"Everyone",onclick:function(){var a=all?[UID]:c.members.slice();sel.length=0;a.forEach(function(u){sel.push(u)});draw()}}));
+    wrap.appendChild(row);
+  }
+  draw();return wrap
+}
+// The responsible-people line on a goal in the Goals panel; tapping it opens a pop-up to change them.
+function whoEdit(x,name){if(!shCal())return null;return h("button",{type:"button",class:"x whoe","aria-label":"Change who’s responsible for "+name,text:whoText(x)+" ✎",onclick:function(){whoDialog(x,name)}})}
+function whoDialog(x,name){
+  var dlg=$("tdlg"),box=$("tdbody"),sel=whoIds(x);if(!sel.length)sel=[UID];
+  $("tdlgt").textContent="Who’s responsible";box.textContent="";
+  box.appendChild(h("div",{style:"font-weight:600",text:name}));box.appendChild(whoBox(sel));
+  box.appendChild(h("div",{class:"dacts"},[h("button",{type:"button",text:"Cancel",onclick:function(){dlg.close()}}),h("button",{type:"button",class:"prim",text:"Save",onclick:function(){x.who=sel.slice();dlg.close();save();render()}})]));
+  dlg.showModal();
+}
+var TDW={};// who's picked in each to-do add box, by list
+// Ranking: a list's order is the order of its to-dos in S.todos. Reordering one list only swaps the slots its own
+// to-dos hold there, so every other day's and week's list keeps its order. A repeating to-do has one rank on every day it shows.
+function tdReorder(list,order){var slots=list.map(function(x){return S.todos.indexOf(x)}).sort(function(a,b){return a-b});slots.forEach(function(s,n){S.todos[s]=order[n]});save();render()}
+var tdGrab=null;// the handle to focus again after a keyboard move redraws the list
+function tdHandle(row,x,i,list,lid){
+  var b=h("button",{type:"button",class:"tdn grab","aria-label":"Rank "+(i+1)+" of "+list.length+": "+x.text+". Drag, or press the up and down arrow keys, to move it",text:i+1});
+  row.__td=x;row.__num=b;
+  b.addEventListener("keydown",function(e){
+    var j=e.key==="ArrowUp"?i-1:e.key==="ArrowDown"?i+1:-1;if(j<0||j>=list.length)return;
+    e.preventDefault();var o=list.slice();o.splice(i,1);o.splice(j,0,x);tdGrab=lid+":"+x.id;tdReorder(list,o)});
+  b.addEventListener("pointerdown",function(e){
+    // Listens on window, not the handle: moving the row in the page would drop a pointer capture on the handle.
+    if(e.button)return;e.preventDefault();
+    var box=row.parentNode,pid=e.pointerId,moved=false;row.classList.add("drag");
+    function rows(){return [].filter.call(box.children,function(r){return r.__td})}
+    function mv(ev){
+      if(ev.pointerId!==pid)return;
+      var over=null;rows().forEach(function(r){if(r===row)return;var rc=r.getBoundingClientRect();if(ev.clientY>rc.top&&ev.clientY<rc.bottom)over=r});
+      if(!over)return;var rc=over.getBoundingClientRect(),ref=ev.clientY>rc.top+rc.height/2?over.nextSibling:over;
+      if(ref===row||ref===row.nextSibling)return;
+      box.insertBefore(row,ref);moved=true;
+      rows().forEach(function(r,n){r.__num.textContent=n+1});
+    }
+    function up(ev){
+      if(ev.pointerId!==pid)return;
+      window.removeEventListener("pointermove",mv);window.removeEventListener("pointerup",up);window.removeEventListener("pointercancel",up);row.classList.remove("drag");
+      if(moved)tdReorder(list,rows().map(function(r){return r.__td}));
+    }
+    window.addEventListener("pointermove",mv);window.addEventListener("pointerup",up);window.addEventListener("pointercancel",up);
+  });
+  if(tdGrab===lid+":"+x.id){tdGrab=null;setTimeout(function(){b.focus()},0)}
+  return b
+}
 // mode: "full" (tick, Edit and an add box), "check" (tick only: the day panel, where to-dos get checked off)
-// or "edit" (bullet, Edit and an add box: the To do panel, where the list is managed).
+// or "edit" (no tick, Edit and an add box: the To do panel, where the list is managed). Every mode numbers the list.
 function todoList(box,scope,k,where,mode){
   mode=mode||"full";var tick=mode!=="edit",edit=mode!=="check";
   var list=tdList(scope,k),day=tdKey(scope,k);
   if(!list.length)box.appendChild(h("div",{class:"empty",text:mode==="check"?(scope==="week"?"No to-dos this week.":"No to-dos for this day. Add them in the To do panel."):scope==="week"?"Nothing on this week’s list yet.":"Nothing on this day’s list yet."}));
-  list.forEach(function(x){
-    var dn=tdDone(x,day);
-    box.appendChild(h("div",{class:"row"},[
-      tick?h("button",{class:"tick"+(dn?" on":""),style:"--c:var(--today)","aria-pressed":dn,"aria-label":"Mark "+x.text+" done",text:dn?"✓":"",onclick:function(){tdSetDone(x,day,!dn);save();render()}}):h("span",{class:"bul",style:"--c:"+(dn?"var(--mute)":"var(--today)"),"aria-hidden":"true"}),
-      h("div",{class:"grow"},[h("div",{class:dn?"done":"",text:x.text}),isRep(x)?h("div",{class:"sub",text:"↻ "+repText(x.rep)}):null]),
-      edit?h("button",{class:"x","aria-label":"Edit "+x.text,text:"Edit",onclick:function(){tdEdit(x,scope,day)}}):null]))
+  list.forEach(function(x,i){
+    var dn=tdDone(x,day),row=h("div",{class:"row"});
+    // The rank number leads each row. Where the list can be edited it's also the handle for dragging it into a new order.
+    var num=edit?tdHandle(row,x,i,list,where+scope):h("span",{class:"tdn","aria-hidden":"true",text:i+1});
+    if(dn)num.classList.add("dn");
+    [num,
+      tick?h("button",{class:"tick"+(dn?" on":""),style:"--c:var(--today)","aria-pressed":dn,"aria-label":"Mark "+x.text+" done",text:dn?"✓":"",onclick:function(){tdSetDone(x,day,!dn);save();render()}}):null,
+      h("div",{class:"grow"},[h("div",{class:dn?"done":"",text:lbl(tIcon(x),x.text)}),joinSub(isRep(x)?"↻ "+repText(x.rep):"",whoText(x))?h("div",{class:"sub",text:joinSub(isRep(x)?"↻ "+repText(x.rep):"",whoText(x))}):null]),
+      edit?h("button",{class:"x","aria-label":"Edit "+x.text,text:"Edit",onclick:function(){tdEdit(x,scope,day)}}):null].forEach(function(c){if(c)row.appendChild(c)});
+    box.appendChild(row);
   });
   if(!edit)return;
   var inp=h("input",{type:"text",placeholder:scope==="week"?"Add a to-do for this week":"Add a to-do for this day","aria-label":scope==="week"?"New to-do for this week":"New to-do for this day"});
-  function add(){var t=inp.value.trim();if(!t)return;S.todos.push({id:uidn(),text:t,scope:scope,key:tdKey(scope,k),done:false});tdFocus=where+scope;save();render()}
+  var wk0=where+scope;if(!TDW[wk0])TDW[wk0]=UID?[UID]:[];
+  function add(){var t=inp.value.trim();if(!t)return;S.todos.push({id:uidn(),text:t,scope:scope,key:tdKey(scope,k),done:false,who:wsel(TDW[wk0])});TDW[wk0]=null;tdFocus=where+scope;save();render()}
   inp.addEventListener("keydown",function(e){if(e.key==="Enter")add()});
   box.appendChild(h("div",{class:"add"},[inp,h("button",{type:"button",text:"Add",onclick:add})]));
+  var wb=whoBox(TDW[wk0]);if(wb)box.appendChild(wb);
   if(tdFocus===where+scope){tdFocus=null;setTimeout(function(){inp.focus()},0)}
 }
 // Edit pop-up for one to-do on one day (or week): rename, repeat on weekdays, move to the next day/week, or remove.
 // Rename and repeat apply on Save; Move and Remove act at once.
 function tdEdit(x,scope,k){
-  var dlg=$("tdlg"),box=$("tdbody"),wkly=scope==="week",rep=isRep(x)?x.rep.slice():[],txt=x.text;
+  var dlg=$("tdlg"),box=$("tdbody"),wkly=scope==="week",rep=isRep(x)?x.rep.slice():[],txt=x.text,who=whoIds(x);if(!who.length&&UID)who=[UID];
+  $("tdlgt").textContent="Edit to-do";
   function close(){dlg.close();save();render()}
   function draw(){
     box.textContent="";
@@ -297,9 +486,10 @@ function tdEdit(x,scope,k){
       box.appendChild(h("div",{class:"add",style:"margin-top:6px"},[["Every day",[0,1,2,3,4,5,6]],["Weekdays",[1,2,3,4,5]],["Don’t repeat",[]]].map(function(p){return h("button",{type:"button",class:"x",style:"color:var(--today);font-weight:600;padding:2px 4px",text:p[0],onclick:function(){rep=p[1].slice();draw()}})})));
       box.appendChild(h("div",{class:"sub",text:rep.length?"Repeats: "+repText(rep)+", starting "+parse(isRep(x)?x.key:k).toLocaleDateString(undefined,{month:"short",day:"numeric"})+".":"Doesn’t repeat. Just this day."}));
     }
+    var wb=whoBox(who);if(wb){wb.style.marginTop="10px";box.appendChild(wb)}
     var acts=h("div",{class:"add",style:"margin-top:16px"});
     if(!tdDone(x,k))acts.appendChild(h("button",{type:"button",text:wkly?"Move to next week":"Move to next day",onclick:function(){
-      if(isRep(x)){x.skip=x.skip||{};x.skip[k]=1;S.todos.push({id:uidn(),text:x.text,scope:"day",key:shift(k,1),done:false})}
+      if(isRep(x)){x.skip=x.skip||{};x.skip[k]=1;var mvd={id:uidn(),text:x.text,scope:"day",key:shift(k,1),done:false,who:x.who};if(x.hid)mvd.hid=x.hid;S.todos.push(mvd)}
       else x.key=shift(x.key,wkly?7:1);
       close()}}));
     if(isRep(x)){
@@ -308,7 +498,7 @@ function tdEdit(x,scope,k){
     }else acts.appendChild(h("button",{type:"button",class:"slipb",text:"Remove",onclick:function(){S.todos=S.todos.filter(function(y){return y!==x});close()}}));
     box.appendChild(acts);
     box.appendChild(h("div",{class:"dacts"},[h("button",{type:"button",text:"Cancel",onclick:function(){dlg.close()}}),h("button",{type:"button",class:"prim",text:"Save",onclick:function(){
-      var t=txt.trim();if(t)x.text=t;
+      var t=txt.trim();if(t)x.text=t;if(shCal())x.who=who.slice();
       if(!wkly){
         if(rep.length&&!isRep(x)){x.dn={};if(x.done)x.dn[k]=1;delete x.done;x.key=k;x.rep=rep}
         else if(rep.length)x.rep=rep;
@@ -318,12 +508,75 @@ function tdEdit(x,scope,k){
   }
   draw();dlg.showModal();
 }
+// Edit pop-up for one item in the Goals panel, like the to-do one: details change on Save, Remove acts at once (after "Sure?").
+// kind is the list in S the item lives in: "habits", "metrics", "breaks" or "goals".
+function gEditBtn(kind,x,name){return h("button",{class:"x","aria-label":"Edit "+name,text:"Edit",onclick:function(){gEdit(kind,x)}})}
+function gEdit(kind,x){
+  var dlg=$("tdlg"),box=$("tdbody"),met=kind==="metrics",goal=kind==="goals";
+  var v={n:(goal?x.title:x.name)||"",e:x.emoji||"",nt:met||x.target>0?String(x.target):"",nu:x.unit||"",nm:x.mode||"max",d:x.due||"",ga:x.target>0?String(x.amt||0):""},col=x.color||COLORS[0],who=whoIds(x);if(!who.length&&UID)who=[UID];
+  $("tdlgt").textContent={habits:"Edit habit",metrics:"Edit tracker",breaks:"Edit habit to quit",goals:"Edit goal"}[kind];
+  box.textContent="";
+  // A goal's number target is optional, but if one is typed it has to be above 0.
+  function valid(){return !!(v.n.trim()&&(met?!isNaN(parseFloat(v.nt)):!goal||!v.nt.trim()||parseFloat(v.nt)>0))}
+  function fin(id,ph,type,style){var i=h("input",{type:type||"text",placeholder:ph,"aria-label":ph,value:v[id]});if(style)i.setAttribute("style",style);
+    i.addEventListener("input",function(){v[id]=i.value;okb.disabled=!valid()});i.addEventListener("keydown",function(e){if(e.key==="Enter"&&valid())saveIt()});return i}
+  function saveIt(){
+    var n=v.n.trim();
+    if(goal){x.title=n;x.due=v.d||"";var tg=parseFloat(v.nt);
+      if(tg>0){var a=parseFloat(v.ga);if(isNaN(a))a=x.target>0?(x.amt||0):Math.round((x.progress||0)/100*tg);
+        x.target=tg;x.unit=v.nu.trim();x.amt=Math.max(0,a);x.progress=gRaw(x);if(x.amt>=tg)x.done=true}
+      else if(x.target>0){x.progress=gRaw(x);delete x.target;delete x.unit;delete x.amt}}
+    else{x.name=n;x.color=col}
+    if(met){x.target=parseFloat(v.nt);x.unit=v.nu.trim();x.mode=v.nm}
+    if(kind==="habits"){var pv=perVal(v);if(pv.per){x.per=pv.per;x.times=pv.times}else{delete x.per;delete x.times}}
+    if(met)x.emoji=v.e.trim();
+    if(kind==="breaks")x.emoji=v.e.trim()||(/smok|cig|vap/i.test(n)?"🚭":"🚫");
+    if(shCal())x.who=who.slice();
+    if(kind==="habits")hSyncTodo(x,v);
+    dlg.close();save();render()
+  }
+  var f=h("div",{style:"display:grid;gap:8px"});
+  f.appendChild(fin("n",goal?"Goal, like “Run a 10K”":kind==="breaks"?"Habit to quit, like “Smoking”":met?"What to track, like “Calories”":"Habit, like “Read 20 pages”","text","width:100%"));
+  if(met){
+    var ms=h("select",{"aria-label":"At most or at least"},[h("option",{value:"max",text:"At most"}),h("option",{value:"min",text:"At least"})]);ms.value=v.nm;ms.addEventListener("change",function(){v.nm=ms.value});
+    f.appendChild(h("div",{class:"add",style:"margin-top:0"},[ms,fin("nt","Target","number","width:90px"),fin("nu","Unit, like Cals","text","flex:1")]));
+  }
+  if(kind==="habits"){
+    v.per=hPer(x);v.times=x.per?String(hTimes(x)):"";var lt=hTodo(x);v.td=!!lt;v.tdd=lt?lt.rep.slice():null;
+    var pf=h("div",{style:"display:grid;gap:8px"});
+    var pdraw=function(){pf.textContent="";perFields(v,pdraw,fin).forEach(function(e){pf.appendChild(e)})};
+    pdraw();f.appendChild(pf);
+  }
+  if(met||kind==="breaks")f.appendChild(fin("e","Emoji (optional)","text","width:150px"));
+  if(goal){
+    f.appendChild(h("label",{style:"display:grid;gap:2px"},[h("span",{class:"sub",text:"Due date (optional)"}),fin("d","Due date","date")]));
+    f.appendChild(h("div",{class:"sub",text:"Number target (optional), like 40 lbs. Leave it empty to track a percent."}));
+    f.appendChild(h("div",{class:"add",style:"margin-top:0"},[fin("ga","Done so far","number","width:110px"),h("span",{class:"sub",text:"of"}),fin("nt","Target","number","width:90px"),fin("nu","Unit, like lbs","text","flex:1")]));
+  }
+  if(!goal){
+    var sw=h("div",{class:"sw",role:"group","aria-label":"Color",style:"gap:8px"});
+    COLORS.forEach(function(c){var b=h("button",{type:"button",class:c===col?"on":"",style:"--c:"+c,"aria-label":"Color "+c,"aria-pressed":c===col,onclick:function(){col=c;[].forEach.call(sw.children,function(y){y.className=y===b?"on":"";y.setAttribute("aria-pressed",y===b)})}});sw.appendChild(b)});
+    f.appendChild(sw);
+  }
+  var wb=whoBox(who);if(wb)f.appendChild(wb);
+  box.appendChild(f);
+  var rm=h("button",{type:"button",class:"slipb",text:"Remove",onclick:function(){
+    if(!rm.dataset.s){rm.dataset.s=1;rm.textContent="Sure? Tap again to remove";return}
+    S[kind]=S[kind].filter(function(y){return y.id!==x.id});
+    if(kind==="habits")S.todos=S.todos.filter(function(t){return t.hid!==x.id});
+    dlg.close();save();render()}});
+  box.appendChild(h("div",{class:"add",style:"margin-top:16px"},[rm]));
+  var okb=h("button",{type:"button",class:"prim",text:"Save",onclick:function(){if(valid())saveIt()}});
+  box.appendChild(h("div",{class:"dacts"},[h("button",{type:"button",text:"Cancel",onclick:function(){dlg.close()}}),okb]));
+  okb.disabled=!valid();
+  dlg.showModal();
+}
 function renderTodos(){
   var box=$("todob");box.textContent="";
   // Month view keeps the Daily/Weekly tabs. Week and Day views show weekly to-dos in the main panel, so this one stays on the day.
   var tabs=VW==="month",scope=tabs?tdScope:"day";
   var sd=parse(sel),wd=parse(wk(sel)),we=new Date(wd);we.setDate(we.getDate()+6);var o={month:"short",day:"numeric"};
-  $("tdt").textContent=tabs?"To do":"To do today";
+  $("tdt").textContent=tabs?"To do":"To do";
   if(tabs)box.appendChild(h("div",{class:"add",style:"margin:0 0 6px",role:"group","aria-label":"Daily or weekly list"},[["day","Daily"],["week","Weekly"]].map(function(x){return h("button",{type:"button",class:"seg","aria-pressed":tdScope===x[0],text:x[1],onclick:function(){tdScope=x[0];try{localStorage.setItem("hctd",x[0])}catch(e){}renderTodos()}})})));
   box.appendChild(h("div",{class:"sub",text:scope==="week"?"Week of "+wd.toLocaleDateString(undefined,o)+" to "+we.toLocaleDateString(undefined,o):sd.toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"})}));
   todoList(box,scope,sel,"side","edit");
@@ -351,60 +604,168 @@ function dot(c){return h("span",{style:"width:10px;height:10px;border-radius:50%
 function dueGoals(box,from,to){
   var t=key(today),list=S.goals.filter(function(q){return q.due&&((q.due>=from&&q.due<=to)||(q.due<from&&!q.done))}).sort(function(a,b){return a.due<b.due?-1:1});
   list.forEach(function(q){
-    var late=!q.done&&q.due<t,p=q.done?100:(q.progress||0);
-    box.appendChild(h("div",{class:"row"},[h("button",{class:"tick"+(q.done?" on":""),style:"--c:var(--today)","aria-pressed":!!q.done,"aria-label":"Mark "+q.title+" done",text:q.done?"✓":"",onclick:function(){q.done=!q.done;if(q.done)q.progress=100;save();render()}}),
-      h("div",{class:"grow"},[h("div",{class:q.done?"done":"",text:q.title}),h("div",{class:"sub",text:"Due "+parse(q.due).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})+(late?" (overdue)":"")+" · "+p+"%"}),h("div",{class:"bar"},[h("b",{style:"width:"+p+"%"})])])]))
+    var late=!q.done&&q.due<t,p=gPct(q);
+    box.appendChild(h("div",{class:"row"},[h("button",{class:"tick"+(q.done?" on":""),style:"--c:var(--today)","aria-pressed":!!q.done,"aria-label":"Mark "+q.title+" done",text:q.done?"✓":"",onclick:function(){gDone(q);save();render()}}),
+      h("div",{class:"grow"},[h("div",{class:q.done?"done":"",text:lbl(gIcon(q),q.title)}),h("div",{class:"sub",text:"Due "+parse(q.due).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})+(late?" (overdue)":"")+" · "+gProg(q)}),h("div",{class:"bar"},[h("b",{style:"width:"+p+"%"})])])]))
   });
   return list.length
 }
+// Weekly score: how many days each daily goal was hit and each to-do was done, with a combined percentage per card.
+// Only days up to today count, so a week in progress isn't marked down for days that haven't happened yet.
+function pct(a,b){return b?Math.round(a/b*100):0}
+function pcls(p){return p>=80?"good":p>=50?"ok":"low"}
+function scoreTotal(rows){var a=0,b=0;rows.forEach(function(r){a+=r[1];b+=r[2]});return b?pct(a,b):null}
+// daily=true shows ✓ or ○ per row instead of a fraction and percentage (each row is one day).
+function scoreCard(title,rows,empty,daily){
+  var hit=0,tot=0,c=h("div",{class:"scard"},[h("h3",{text:title})]);
+  if(!rows.length){c.appendChild(h("div",{class:"empty",text:empty}));return c}
+  rows.forEach(function(r){hit+=r[1];tot+=r[2];var p=pct(r[1],r[2]);
+    c.appendChild(h("div",{class:"srow"},daily?[h("span",{class:"grow",text:r[0]}),h("b",{class:r[1]>=r[2]?"good":"sub",text:r[1]>=r[2]?"✓":"○"})]:[h("span",{class:"grow",text:r[0]}),h("span",{class:"sub",text:r[1]+"/"+r[2]}),h("b",{class:pcls(p),text:p+"%"})]))});
+  var p=pct(hit,tot);
+  c.appendChild(h("div",{class:"stot"},[h("span",{class:"grow",text:"Total"}),h("span",{class:"sub",text:hit+"/"+tot}),h("b",{class:pcls(p),text:p+"%"})]));
+  c.appendChild(h("div",{class:"bar"},[h("b",{class:"bg-"+pcls(p),style:"width:"+p+"%"})]));
+  return c
+}
+// Score rows for the days ds (already cut off at today): [label, days hit, days counted] per goal and per to-do group.
+function scoreRows(ds){
+  function cnt(f){return ds.filter(f).length}
+  var g=[];
+  // Daily habits score per day; weekly and monthly ones per period touched by ds, up to their count each time.
+  S.habits.forEach(function(x){var p=hPer(x);if(p==="day"){g.push([lbl(hIcon(x),x.name),cnt(function(k){return done(x.id,k)}),ds.length]);return}
+    var a=0,t=0,seen={};ds.forEach(function(k){var s=pDays(p,k)[0];if(seen[s])return;seen[s]=1;a+=Math.min(hCount(x,k),hTimes(x));t+=hTimes(x)});
+    g.push([lbl(hIcon(x),x.name)+(ds.length===1?" ("+hNow(x,ds[0])+")":" ("+hGoal(x).toLowerCase()+")"),a,t])});
+  S.metrics.forEach(function(m){g.push([lbl(mIcon(m),m.name),cnt(function(k){return hit(m,k)}),ds.length])});
+  S.breaks.forEach(function(b){g.push([lbl(bIcon(b),b.name),cnt(function(k){return bval(b.id,k)===0}),ds.length])});
+  // To-dos: each repeating to-do gets its own row; one-off daily to-dos share a row; the weekly list has its own.
+  var td=[],rep={},one=[0,0];
+  ds.forEach(function(k){tdList("day",k).forEach(function(x){var d=tdDone(x,k)?1:0;
+    if(isRep(x)){if(!rep[x.id]){rep[x.id]=[lbl(tIcon(x),x.text),0,0];td.push(rep[x.id])}rep[x.id][1]+=d;rep[x.id][2]++}
+    else{one[0]+=d;one[1]++}})});
+  if(one[1])td.push(["Other daily to-dos",one[0],one[1]]);
+  // Weekly lists: every week that has a counted day (for a month, that includes a week that started in the month before).
+  var wa=0,wt=0,seen={};
+  ds.forEach(function(k){var w=wk(k);if(seen[w])return;seen[w]=1;tdList("week",k).forEach(function(x){wt++;if(tdDone(x,w))wa++})});
+  if(wt)td.push([Object.keys(seen).length>1?"Weekly lists":"Weekly list",wa,wt]);
+  return {g:g,td:td}
+}
+// Score block for a span of days. what is "week" or "month"; only days up to today count.
+function scoreBlock(days,what){
+  var t=key(today),ds=days.filter(function(k){return k<=t}),box=h("div",{});
+  if(!ds.length){box.appendChild(h("div",{class:"empty",text:"This "+what+" hasn’t started yet."}));return {el:box,g:null,t:null}}
+  var o=what==="week"?{weekday:"short"}:{month:"short",day:"numeric"};
+  box.appendChild(h("div",{class:"sub",style:"margin-bottom:8px",text:ds.length===days.length?"All "+days.length+" days":"So far: "+parse(ds[0]).toLocaleDateString(undefined,o)+(ds.length>1?" – "+parse(ds[ds.length-1]).toLocaleDateString(undefined,o):"")+" ("+ds.length+" of "+days.length+" days)"}));
+  var r=scoreRows(ds);
+  box.appendChild(h("div",{class:"score"},[scoreCard("Goals",r.g,"No daily goals yet."),scoreCard("To-dos",r.td,"No to-dos so far this "+what+".")]));
+  return {el:box,g:scoreTotal(r.g),t:scoreTotal(r.td)}
+}
+// Weekly score in the side panel (Week view only), built like the monthly one.
+function renderWeekScore(){
+  var sec=$("wscore");sec.hidden=VW!=="week";if(sec.hidden)return;
+  var s=scoreBlock(weekDays(sel),"week"),body=$("wscoreb"),hd=$("wsh");body.textContent="";body.appendChild(s.el);hd.textContent="";
+  [["Goals",s.g],["To-dos",s.t]].forEach(function(x){if(x[1]!==null)hd.appendChild(h("span",{class:pcls(x[1]),text:x[0]+" "+x[1]+"%"}))});
+}
+// Monthly score in the side panel (Month view only). Its header shows both totals, so it's useful even minimized.
+function renderMonthScore(){
+  var sec=$("mscore");sec.hidden=VW!=="month";if(sec.hidden)return;
+  var n=new Date(V.y,V.m+1,0).getDate(),days=[];for(var i=1;i<=n;i++)days.push(key(new Date(V.y,V.m,i)));
+  var s=scoreBlock(days,"month"),body=$("mscoreb");body.textContent="";body.appendChild(s.el);
+  $("mst").textContent=new Date(V.y,V.m,1).toLocaleDateString(undefined,{month:"long"})+" score";
+  var hd=$("msh");hd.textContent="";
+  [["Goals",s.g],["To-dos",s.t]].forEach(function(x){if(x[1]!==null)hd.appendChild(h("span",{class:pcls(x[1]),text:x[0]+" "+x[1]+"%"}))});
+}
+// Week view: tapping a day selects it; tapping the selected day again opens its to-dos and goals right under it.
+var WKOPEN=null;
 function renderWeek(){
   var el=$("vweek");el.textContent="";var days=weekDays(sel);
+  if(WKOPEN!==sel)WKOPEN=null;
   var list=h("div",{class:"wkl"});
   days.forEach(function(k){
-    var d=parse(k),info=[valsEl(k),bEl(k)].filter(Boolean),pf=perfect(k);
-    list.appendChild(h("button",{class:"wkd"+(k===sel?" sel":"")+(k===key(today)?" today":"")+(pf?" perfect":""),"aria-pressed":k===sel,"aria-label":d.toDateString()+(pf?", every logged goal met":""),onclick:function(){sel=k;render()}},[
+    var d=parse(k),info=[valsEl(k),bEl(k)].filter(Boolean),pf=perfect(k),open=WKOPEN===k,a={class:"wkd"+(k===sel?" sel":"")+(k===key(today)?" today":"")+(pf?" perfect":""),"aria-pressed":k===sel,"aria-label":d.toDateString()+(pf?", every logged goal met":"")+(k===sel?(open?". Tap to hide this day’s to-dos and goals":". Tap again to see this day’s to-dos and goals"):""),onclick:function(){if(k===sel)WKOPEN=open?null:k;else{sel=k;WKOPEN=null}render()}};
+    if(k===sel)a["aria-expanded"]=open;
+    list.appendChild(h("button",a,[
       h("div",{class:"wkn"},[h("b",{text:d.toLocaleDateString(undefined,{weekday:"short"})}),h("span",{class:"n",text:d.getDate()})]),
       h("div",{class:"grow"},(info.length?info:[h("div",{class:"sub",text:"Nothing logged"})]).concat([pf?null:marksEl(k)])),
-      tdCount(k)]))
+      tdCount(k),k===sel?h("span",{class:"wkchev"+(open?" open":""),"aria-hidden":"true",text:"›"}):null]));
+    if(open){var dd=h("div",{class:"wkdrop"});dayBars(dd,true);list.appendChild(dd)}
   });
   el.appendChild(list);
   var tw=h("div",{class:"vblk"},[h("h2",{text:"This week’s to-dos"})]);todoList(tw,"week",sel,"week");el.appendChild(tw);
   var g=h("div",{class:"vblk"},[h("h2",{text:"Goals this week"})]),n=0;
-  S.habits.forEach(function(x){var c=days.filter(function(k){return done(x.id,k)}).length;n++;g.appendChild(goalRow(x.name,"Done "+c+" of 7 days",days.map(function(k){return done(x.id,k)?x.color:null}),dot(x.color)))});
-  S.metrics.forEach(function(m){var lg=days.filter(function(k){return val(m.id,k)!==undefined}),c=lg.filter(function(k){return hit(m,k)}).length,avg=lg.length?Math.round(lg.reduce(function(s,k){return s+val(m.id,k)},0)/lg.length):null;n++;g.appendChild(goalRow((m.emoji?m.emoji+" ":"")+m.name,goalText(m)+" · on target "+c+" of "+lg.length+" logged"+(avg!==null?" · avg "+fmt(avg):""),days.map(function(k){return hit(m,k)?m.color:(val(m.id,k)!==undefined?"miss":null)}),dot(m.color)))});
-  S.breaks.forEach(function(b){var c=days.filter(function(k){return bval(b.id,k)===0}).length,s=days.filter(function(k){return bval(b.id,k)===1}).length;n++;g.appendChild(goalRow((b.emoji||"🚫")+" "+b.name,c+" clean, "+s+" slipped",days.map(function(k){var v=bval(b.id,k);return v===0?"#12a594":v===1?"miss":null})))});
+  S.habits.forEach(function(x){var c=days.filter(function(k){return done(x.id,k)}).length;n++;g.appendChild(goalRow(lbl(hIcon(x),x.name),hPer(x)==="day"?"Done "+c+" of 7 days":hGoal(x)+" · "+hNow(x,days[0])+(hMet(x,days[0])?" ✓":""),days.map(function(k){return done(x.id,k)?x.color:null}),dot(x.color)))});
+  S.metrics.forEach(function(m){var lg=days.filter(function(k){return val(m.id,k)!==undefined}),c=lg.filter(function(k){return hit(m,k)}).length,avg=lg.length?Math.round(lg.reduce(function(s,k){return s+val(m.id,k)},0)/lg.length):null;n++;g.appendChild(goalRow(lbl(mIcon(m),m.name),goalText(m)+" · on target "+c+" of "+lg.length+" logged"+(avg!==null?" · avg "+fmt(avg):""),days.map(function(k){return hit(m,k)?m.color:(val(m.id,k)!==undefined?"miss":null)}),dot(m.color)))});
+  S.breaks.forEach(function(b){var c=days.filter(function(k){return bval(b.id,k)===0}).length,s=days.filter(function(k){return bval(b.id,k)===1}).length;n++;g.appendChild(goalRow(bIcon(b)+" "+b.name,c+" clean, "+s+" slipped",days.map(function(k){var v=bval(b.id,k);return v===0?"#12a594":v===1?"miss":null})))});
   n+=dueGoals(g,days[0],days[6]);
   if(!n)g.appendChild(h("div",{class:"empty",text:"No goals yet. Hit Add goals to start."}));
   el.appendChild(g);
 }
-// Logging rows for the selected day: habits to tick, numbers to enter, habits to quit marked clean or slipped.
-// bullets=true adds a bullet in front of rows that have no checkbox, so the Day view lines up as a list.
-function logList(box,bullets){
-  if(!bullets&&!(S.habits.length||S.metrics.length||S.breaks.length))box.appendChild(h("div",{class:"empty",text:"Nothing to log yet. Open Goals and hit Add goals to add one."}));
-  function bul(c){return bullets?h("span",{class:"bul",style:"--c:"+c,"aria-hidden":"true"}):null}
-  S.habits.forEach(function(x){
-    var on=done(x.id,sel);
-    box.appendChild(h("div",{class:"row"},[h("button",{class:"tick"+(on?" on":""),style:"--c:"+x.color,"aria-pressed":on,"aria-label":x.name,onclick:function(){toggle(x.id,sel)},text:on?"✓":""}),h("div",{class:"grow",text:x.name})]))
-  });
-  S.metrics.forEach(function(m){var v=val(m.id,sel),inp=h("input",{type:"number",inputmode:"decimal",min:0,value:v===undefined?"":v,"aria-label":m.name+" on this day",style:"width:90px"});inp.addEventListener("change",function(){var o=S.vals[sel]||{};if(inp.value==="")delete o[m.id];else o[m.id]=+inp.value;S.vals[sel]=o;save();render()});var st=v===undefined?"Not logged":hit(m,sel)?"On target":(m.mode==="max"?"Over by ":"Under by ")+fmt(Math.abs(v-m.target))+" "+m.unit;if(inRun(m,sel))st+=" · part of a 3+ day streak ★";box.appendChild(h("div",{class:"row"},[bul(m.color),h("div",{class:"grow"},[h("div",{text:(bullets&&m.emoji?m.emoji+" ":"")+m.name}),h("div",{class:"sub",text:goalText(m)+" · "+st})]),inp,h("span",{class:"sub",text:m.unit})]))});
-  S.breaks.forEach(function(b){var v=bval(b.id,sel);function set(x){var o=S.bl[sel]||{};if(o[b.id]===x)delete o[b.id];else o[b.id]=x;S.bl[sel]=o;save();render()}box.appendChild(h("div",{class:"row"},[bul(v===1?"#e5484d":v===0?"#12a594":"var(--mute)"),h("div",{class:"grow"},[h("div",{text:b.name}),h("div",{class:"sub",text:v===undefined?"Not logged":v===0?"Stayed clean":"Slipped"})]),h("button",{class:"pill clean","aria-pressed":v===0,text:"Stayed clean",onclick:function(){set(0)}}),h("button",{class:"pill slip","aria-pressed":v===1,text:"Slipped",onclick:function(){set(1)}})]))});
+// Day view: the simplest screen. Every to-do and goal is a large bar with no color until it's logged:
+// neon green when done or on target, red when a tracker is off target or a quit-habit slipped.
+// Adding and editing live in the To do and Goals side panels.
+function bar(state,kids,btn){
+  var a={class:"bigbar"+(state?" "+state:"")};
+  if(btn){a.type="button";a["aria-pressed"]=state==="ok";a.onclick=btn}
+  return h(btn?"button":"div",a,kids)
 }
-// Day view: the day's to-dos first, then its goals to log, each as a checklist.
-function renderDay(){
-  var el=$("vday");el.textContent="";
-  var t=h("div",{class:"dlist"},[h("h2",{text:"To do"})]);todoList(t,"day",sel,"dayv");el.appendChild(t);
-  var g=h("div",{class:"dlist vblk"},[h("h2",{text:"Goals"})]);
-  logList(g,true);
-  if(!dueGoals(g,sel,sel)&&!(S.habits.length||S.metrics.length||S.breaks.length))g.appendChild(h("div",{class:"empty",text:"No goals yet. Hit Add goals to start."}));
-  el.appendChild(g);
-  var tw=h("div",{class:"dlist vblk"},[h("h2",{text:"This week’s to-dos"})]);todoList(tw,"week",sel,"day");el.appendChild(tw);
+function barText(t,sub){return h("div",{class:"grow"},[h("div",{class:"bt",text:t}),sub?h("div",{class:"bs",text:sub}):null])}
+function renderDay(){var el=$("vday");el.textContent="";dayBars(el,false)}
+// The day's bars, built into el. side=true is the narrower side-panel version: small headings, and the
+// week's to-dos only when there are some.
+function dayBars(el,side){
+  function sec(title){var s=side?h("div",{class:"dsec dbars"},[h("h3",{text:title})]):h("div",{class:"dlist vblk"},[h("h2",{text:title})]);el.appendChild(s);return s}
+  // A to-do section: the day's list (top) or the week's list (bottom)
+  function tdSec(p){
+    var k=tdKey(p[0],sel),list=tdList(p[0],sel);
+    if(side&&p[0]==="week"&&!list.length)return;
+    var s=sec(side&&p[0]==="week"?"This week":p[1]);
+    if(!list.length){s.appendChild(h("div",{class:"empty",text:p[2]}));return}
+    list.forEach(function(x,i){var dn=tdDone(x,k);
+      s.appendChild(bar(dn?"ok":"",[barText((i+1)+". "+lbl(tIcon(x),x.text),joinSub(isRep(x)?"↻ "+repText(x.rep):"",whoText(x))),h("span",{class:"bmark","aria-hidden":"true",text:dn?"✓":""})],function(){tdSetDone(x,k,!dn);save();render()}))});
+  }
+  tdSec(["day","To do","No to-dos for this day. Add them in the To do panel."]);
+  var g=sec("Goals"),n=0;
+  // Habits: tap to mark done
+  S.habits.forEach(function(x){var on=done(x.id,sel);n++;
+    g.appendChild(bar(on?"ok":"",[barText(lbl(hIcon(x),x.name),joinSub(hPer(x)==="day"?"":hNow(x,sel),whoText(x))),h("span",{class:"bmark","aria-hidden":"true",text:on?"✓":""})],function(){toggle(x.id,sel)}))});
+  // Trackers: type the number; green on target, red off target
+  S.metrics.forEach(function(m){var v=val(m.id,sel),st=v===undefined?"":hit(m,sel)?"ok":"bad";n++;
+    var inp=h("input",{type:"number",inputmode:"decimal",min:0,value:v===undefined?"":v,"aria-label":m.name+" on this day"});
+    inp.addEventListener("change",function(){var o=S.vals[sel]||{};if(inp.value==="")delete o[m.id];else o[m.id]=+inp.value;S.vals[sel]=o;save();render()});
+    var sub=goalText(m)+(v===undefined?"":st==="ok"?" · On target":" · "+(m.mode==="max"?"Over by ":"Under by ")+fmt(Math.abs(v-m.target))+" "+m.unit);
+    g.appendChild(bar(st,[barText(lbl(mIcon(m),m.name),joinSub(sub,whoText(m))),inp,h("span",{class:"bs",text:m.unit})]))});
+  // Habits to quit: Clean turns the bar green, Slipped turns it red
+  S.breaks.forEach(function(b){var v=bval(b.id,sel);n++;
+    function set(x){var o=S.bl[sel]||{};if(o[b.id]===x)delete o[b.id];else o[b.id]=x;S.bl[sel]=o;save();render()}
+    g.appendChild(bar(v===0?"ok":v===1?"bad":"",[barText(lbl(bIcon(b),b.name),joinSub(v===0?"Stayed clean":v===1?"Slipped":"",whoText(b))),
+      h("button",{type:"button",class:"bbtn","aria-pressed":v===0,text:"Clean",onclick:function(){set(0)}}),
+      h("button",{type:"button",class:"bbtn","aria-pressed":v===1,text:"Slipped",onclick:function(){set(1)}})]))});
+  // Due-date goals due today (or still open from before): tap to mark done
+  var t=key(today);
+  function dueBar(q){var late=!q.done&&q.due<t;
+    return bar(q.done?"ok":"",[barText(lbl(gIcon(q),q.title),"Due "+parse(q.due).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})+(late?" (overdue)":"")+" · "+gProg(q)+(whoText(q)?" · "+whoText(q):"")),h("span",{class:"bmark","aria-hidden":"true",text:q.done?"✓":""})],function(){gDone(q);save();render()})}
+  var shown={};
+  S.goals.filter(function(q){return q.due&&(q.due===sel||(q.due<sel&&!q.done))}).forEach(function(q){n++;shown[q.id]=1;g.appendChild(dueBar(q))});
+  if(!n)g.appendChild(h("div",{class:"empty",text:"No goals yet. Open Goals and hit Add goals."}));
+  tdSec(["week","This week’s to-dos","No to-dos this week."]);
+  // This month: due-date goals due in the month being viewed (not already listed under Goals), soonest first.
+  var m0=key(new Date(V.y,V.m,1)),m1=key(new Date(V.y,V.m+1,0));
+  var mg=S.goals.filter(function(q){return q.due&&q.due>=m0&&q.due<=m1&&!shown[q.id]}).sort(function(a,b){return a.due<b.due?-1:a.due>b.due?1:0});
+  if(mg.length){var ms=sec("This month · "+new Date(V.y,V.m,1).toLocaleDateString(undefined,{month:"long"}));mg.forEach(function(q){ms.appendChild(dueBar(q))})}
+}
+// Daily score in the side panel (Day view only): each goal and to-do for the day, ✓ when hit, ○ when not (yet).
+function renderDayScore(){
+  var sec=$("dscore");sec.hidden=VW!=="day";if(sec.hidden)return;
+  var body=$("dscoreb"),hd=$("dsh");body.textContent="";hd.textContent="";
+  if(sel>key(today)){body.appendChild(h("div",{class:"empty",text:"This day hasn’t happened yet."}));return}
+  var g=scoreRows([sel]).g,td=tdList("day",sel).map(function(x){return [lbl(tIcon(x),x.text),tdDone(x,sel)?1:0,1]});
+  body.appendChild(h("div",{class:"score"},[scoreCard("Goals",g,"No daily goals yet.",true),scoreCard("To-dos",td,"No to-dos for this day.",true)]));
+  [["Goals",scoreTotal(g)],["To-dos",scoreTotal(td)]].forEach(function(x){if(x[1]!==null)hd.appendChild(h("span",{class:pcls(x[1]),text:x[0]+" "+x[1]+"%"}))});
 }
 function renderViews(){
   var sw=$("vsw");sw.textContent="";
   [["month","Month"],["week","Week"],["day","Day"]].forEach(function(x){sw.appendChild(h("button",{type:"button",class:"seg","aria-pressed":VW===x[0],text:x[1],onclick:function(){VW=x[0];try{localStorage.setItem("hcview",VW)}catch(e){}var s0=parse(sel);V={y:s0.getFullYear(),m:s0.getMonth()};render()}}))});
   $("vmonth").hidden=VW!=="month";$("vweek").hidden=VW!=="week";$("vday").hidden=VW!=="day";$("shw").hidden=VW!=="month";
-  // Day view already lists the day's to-dos and goals, so the side panel doesn't repeat them.
-  $("dayp").hidden=VW==="day";$("todo").hidden=VW==="day";
+  // The day panel under the calendar is for Month view only: Day view shows the day as its main content, and Week view opens it under the selected day.
+  $("dayp").hidden=VW!=="month";
   $("prev").setAttribute("aria-label","Previous "+VW);$("next").setAttribute("aria-label","Next "+VW);
   var o={month:"short",day:"numeric"};
   if(VW==="week"){var ds=weekDays(sel);$("mt").textContent=parse(ds[0]).toLocaleDateString(undefined,o)+" – "+parse(ds[6]).toLocaleDateString(undefined,o);renderWeek()}
@@ -432,34 +793,35 @@ function render(){
   }
   var sd=parse(sel);
   $("dt").textContent=sd.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
-  var day=$("day");day.textContent="";
-  // The day panel is where the day gets logged: its to-dos to check off, then its goals to log.
+  // The day panel (Month and Week views) is where the day gets logged, with the same bars as Day view.
   // The To do and Goals panels below are for adding and editing.
-  var td=h("div",{class:"dsec"},[h("h3",{text:"To do"})]);todoList(td,"day",sel,"dayp","check");day.appendChild(td);
-  if(tdList("week",sel).length){var tw=h("div",{class:"dsec"},[h("h3",{text:"This week"})]);todoList(tw,"week",sel,"dayp","check");day.appendChild(tw)}
-  var gl=h("div",{class:"dsec"},[h("h3",{text:"Goals"})]);logList(gl,true);
-  if(!dueGoals(gl,sel,sel)&&!(S.habits.length||S.metrics.length||S.breaks.length))gl.appendChild(h("div",{class:"empty",text:"No goals yet. Open Goals and hit Add goals."}));
-  day.appendChild(gl);
+  var day=$("day");day.textContent="";dayBars(day,true);
   var hb=$("habits");hb.textContent="";
   S.habits.forEach(function(x){
-    var rm=h("button",{class:"x","aria-label":"Remove "+x.name,text:"Remove",onclick:function(){if(rm.dataset.s){S.habits=S.habits.filter(function(y){return y.id!==x.id});save();render()}else{rm.dataset.s=1;rm.textContent="Sure?"}}});
-    hb.appendChild(h("div",{class:"row"},[h("span",{style:"width:10px;height:10px;border-radius:50%;background:"+x.color,"aria-hidden":"true"}),h("div",{class:"grow"},[h("div",{text:x.name}),h("div",{class:"sub",text:streak(x.id)+"-day streak, "+rate(x.id)+"% of the last 30 days"})]),rm]))
+    var rm=gEditBtn("habits",x,x.name);
+    hb.appendChild(h("div",{class:"row"},[h("span",{style:"width:10px;height:10px;border-radius:50%;background:"+x.color,"aria-hidden":"true"}),h("div",{class:"grow"},[h("div",{text:lbl(hIcon(x),x.name)}),h("div",{class:"sub",text:hInfo(x)}),whoEdit(x,x.name)]),rm]))
   });
   var bk=$("breaks");bk.textContent="";
-  S.breaks.forEach(function(b){var s=bstreak(b),st=bstats(b),rm=h("button",{class:"x","aria-label":"Remove "+b.name,text:"Remove",onclick:function(){if(rm.dataset.s){S.breaks=S.breaks.filter(function(y){return y.id!==b.id});save();render()}else{rm.dataset.s=1;rm.textContent="Sure?"}}});var info=s+"-day clean streak, best "+bbest(b)+" · "+st.tot+" clean day"+(st.tot===1?"":"s")+(st.last?" · last slip "+parse(st.last).toLocaleDateString(undefined,{month:"short",day:"numeric"}):"");bk.appendChild(h("div",{class:"row"},[h("span",{style:"font-size:20px","aria-hidden":"true",text:b.emoji||"🚫"}),h("div",{class:"grow"},[h("div",{text:b.name}),h("div",{class:"sub",text:info})]),rm]))});
+  S.breaks.forEach(function(b){var s=bstreak(b),st=bstats(b),rm=gEditBtn("breaks",b,b.name);var info=s+"-day clean streak, best "+bbest(b)+" · "+st.tot+" clean day"+(st.tot===1?"":"s")+(st.last?" · last slip "+parse(st.last).toLocaleDateString(undefined,{month:"short",day:"numeric"}):"");bk.appendChild(h("div",{class:"row"},[h("span",{style:"font-size:20px","aria-hidden":"true",text:bIcon(b)}),h("div",{class:"grow"},[h("div",{text:b.name}),h("div",{class:"sub",text:info}),whoEdit(b,b.name)]),rm]))});
   var mb=$("metrics");mb.textContent="";
-  S.metrics.forEach(function(m){var s=mstreak(m),rm=h("button",{class:"x","aria-label":"Remove "+m.name,text:"Remove",onclick:function(){if(rm.dataset.s){S.metrics=S.metrics.filter(function(y){return y.id!==m.id});save();render()}else{rm.dataset.s=1;rm.textContent="Sure?"}}});mb.appendChild(h("div",{class:"row"},[h("span",{style:"width:10px;height:10px;border-radius:50%;background:"+m.color,"aria-hidden":"true"}),emo(m),h("div",{class:"grow"},[h("div",{text:m.name}),h("div",{class:"sub",text:goalText(m)+" · streak "+s+" day"+(s===1?"":"s")+", best "+mbest(m)})]),rm]))});
+  S.metrics.forEach(function(m){var s=mstreak(m),rm=gEditBtn("metrics",m,m.name);mb.appendChild(h("div",{class:"row"},[h("span",{style:"width:10px;height:10px;border-radius:50%;background:"+m.color,"aria-hidden":"true"}),emo(m),h("div",{class:"grow"},[h("div",{text:m.name}),h("div",{class:"sub",text:goalText(m)+" · streak "+s+" day"+(s===1?"":"s")+", best "+mbest(m)}),whoEdit(m,m.name)]),rm]))});
   var gl=$("goals");gl.textContent="";
   S.goals.forEach(function(q){
     var due=q.due?parse(q.due).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}):"No due date";
     var late=q.due&&!q.done&&q.due<key(today);
-    var rng=h("input",{type:"range",min:0,max:100,step:5,value:q.progress||0,"aria-label":"Progress for "+q.title});
-    rng.addEventListener("change",function(){q.progress=+rng.value;if(q.progress===100)q.done=true;save();render()});
-    var rm=h("button",{class:"x","aria-label":"Remove "+q.title,text:"Remove",onclick:function(){if(rm.dataset.s){S.goals=S.goals.filter(function(y){return y.id!==q.id});save();render()}else{rm.dataset.s=1;rm.textContent="Sure?"}}});
-    gl.appendChild(h("div",{class:"row"},[h("button",{class:"tick"+(q.done?" on":""),style:"--c:var(--today)","aria-pressed":!!q.done,"aria-label":"Mark "+q.title+" done",onclick:function(){q.done=!q.done;if(q.done)q.progress=100;save();render()},text:q.done?"✓":""}),
-      h("div",{class:"grow"},[h("div",{class:q.done?"done":"",text:q.title}),h("div",{class:"sub",text:due+(late?" (overdue)":"")+" · "+(q.progress||0)+"%"}),rng]),rm]))
+    // With a number target the slider runs 0 to the target, with a box beside it for an exact number; otherwise 0 to 100%.
+    var tg=q.target>0,rng=h("input",{type:"range",min:0,max:tg?q.target:100,step:tg?(q.target>=200?Math.round(q.target/100):q.target>=10?1:0.1):5,value:tg?(q.amt||0):(q.progress||0),"aria-label":"Progress for "+q.title,style:tg?"flex:1;min-width:0":""});
+    rng.addEventListener("change",function(e){gSet(q,+e.target.value);save();render()});
+    if(tg){
+      var num=h("input",{type:"number",inputmode:"decimal",min:0,step:"any",value:q.amt||0,"aria-label":"Amount done for "+q.title,style:"width:70px;flex:none"});
+      num.addEventListener("change",function(){var n=parseFloat(num.value);if(!isNaN(n)&&n>=0){gSet(q,n);save();render()}});
+      rng=h("div",{class:"add",style:"margin-top:4px;align-items:center"},[rng,num,q.unit?h("span",{class:"sub",text:q.unit}):null]);
+    }
+    var rm=gEditBtn("goals",q,q.title);
+    gl.appendChild(h("div",{class:"row"},[h("button",{class:"tick"+(q.done?" on":""),style:"--c:var(--today)","aria-pressed":!!q.done,"aria-label":"Mark "+q.title+" done",onclick:function(){gDone(q);save();render()},text:q.done?"✓":""}),
+      h("div",{class:"grow"},[h("div",{class:q.done?"done":"",text:lbl(gIcon(q),q.title)}),h("div",{class:"sub",text:due+(late?" (overdue)":"")+" · "+gProg(q)}),whoEdit(q,q.title),rng]),rm]))
   });
-  renderViews();renderTodos();
+  renderViews();renderTodos();renderMonthScore();renderWeekScore();renderDayScore();renderShared();
   $("none").hidden=!!(S.habits.length||S.breaks.length||S.metrics.length||S.goals.length);
 }
 $("prev").onclick=function(){step(-1)};
@@ -470,7 +832,7 @@ $("shw").onclick=function(){showNum=!showNum;try{localStorage.setItem("hcshow",s
 var D=null;
 var DT=[["build","Habit builder",""],["brk","Quit a habit","Mark each day as clean or slipped, like quitting smoking."],["plan","Due-date goal","A bigger goal with a due date and a progress slider."]];
 var PRE=[["cal","Calories",{n:"Calories",nm:"max",nt:"2500",nu:"Cals",e:"🔥"}],["pro","Protein",{n:"Protein",nm:"min",nt:"150",nu:"g",e:"🍗"}],["ex","Exercise",{n:"Exercise",nm:"min",nt:"30",nu:"min",e:"🏃"}],["custom","Custom tracker",{}]];
-var DS=[["num","Tracker","Log a number each day against a target, like calories or steps."],["habit","Custom habit","Check it off each day, like reading 20 pages."]];
+var DS=[["num","Tracker","Log a number each day against a target, like calories or steps."],["habit","Custom habit","Check it off when you do it: every day, or a number of times a week or month."]];
 function dok(){var v=D.v;return !!((v.n||"").trim()&&(D.t!=="num"||!isNaN(parseFloat(v.nt))))}
 function dupd(){$("dsave").disabled=!dok()}
 // A text field bound to st.v[id]. chg runs on every keystroke, ent (if given) on Enter.
@@ -483,6 +845,7 @@ function bldFields(st,rr,chg,ent){
   var a=[],x=function(id,ph,type,style){return fin(st,id,ph,type,style,chg,ent)};
   if(st.t==="num"){st.pre=st.pre||"custom";a.push(h("div",{class:"add",role:"group","aria-label":"Tracker",style:"margin-top:0"},PRE.map(function(q){return h("button",{type:"button",class:"seg","aria-pressed":st.pre===q[0],text:q[1],onclick:function(){st.pre=q[0];st.v=Object.assign({},q[2]);rr()}})})))}
   a.push(x("n",st.t==="num"?"What to track, like “Calories”":"Habit, like “Read 20 pages”"));
+  if(st.t==="habit")perFields(st.v,rr,x).forEach(function(e){a.push(e)});
   if(st.t==="num"){
     var ms=h("select",{"aria-label":"At most or at least"},[h("option",{value:"max",text:"At most"}),h("option",{value:"min",text:"At least"})]);ms.value=st.v.nm||"max";ms.addEventListener("change",function(){st.v.nm=ms.value});
     a.push(h("div",{class:"add",style:"margin-top:0"},[ms,x("nt","Target","number","width:90px"),x("nu","Unit, like Cals","text","flex:1")]));
@@ -491,6 +854,30 @@ function bldFields(st,rr,chg,ent){
   }
   return a
 }
+// "How often?" for a habit: Daily, Weekly or Monthly, and for the last two how many times. v holds per and times;
+// rr redraws the form, inp(id,placeholder,type,style) makes a text field bound to v.
+function perFields(v,rr,inp){
+  var per=PER[v.per]?v.per:"day",a=[];
+  a.push(h("div",{class:"add",role:"group","aria-label":"How often",style:"margin-top:0;align-items:center"},[h("span",{class:"sub",text:"How often?"})].concat(Object.keys(PER).map(function(p){
+    return h("button",{type:"button",class:"seg","aria-pressed":per===p,text:PER[p][0],onclick:function(){v.per=p;if(p!=="day"&&!v.times)v.times=p==="week"?"3":"2";rr()}})}))));
+  if(per!=="day")a.push(h("div",{class:"add",style:"margin-top:0;align-items:center"},[inp("times","Times","number","width:70px"),h("span",{class:"sub",text:"times a "+per+". Check it off on the days you do it."})]));
+  // Weekly habits can also go on the to-do list, on the weekdays picked here.
+  if(per==="week"){
+    var cb=h("input",{type:"checkbox",style:"width:18px;height:18px;margin:0;flex:none"});cb.checked=!!v.td;
+    cb.addEventListener("change",function(){v.td=cb.checked;if(v.td&&!(v.tdd&&v.tdd.length))v.tdd=hDays(parseInt(v.times,10));rr()});
+    a.push(h("label",{class:"add",style:"margin-top:0;align-items:center;cursor:pointer"},[cb,h("span",{text:"Add to my to-do list"})]));
+    if(v.td){
+      var dd=v.tdd=v.tdd||hDays(parseInt(v.times,10));
+      a.push(h("div",{class:"sub",text:"Which days should it be on your to-do list?"}));
+      a.push(h("div",{class:"add",style:"margin-top:0",role:"group","aria-label":"Days on the to-do list"},WD.map(function(n,d){var on=dd.indexOf(d)>-1;
+        return h("button",{type:"button",class:"seg","aria-pressed":on,"aria-label":n,title:n,text:n.slice(0,2),onclick:function(){if(on)dd.splice(dd.indexOf(d),1);else dd.push(d);dd.sort();rr()}})})));
+      a.push(h("div",{class:"sub",text:dd.length?"On your to-do list: "+repText(dd)+". Ticking it there checks off the habit too.":"Pick at least one day, or it won’t be added."}));
+    }
+  }
+  return a
+}
+// The per and times to store on a habit from those fields.
+function perVal(v){var p=PER[v.per]?v.per:"day";if(p==="day")return {};return {per:p,times:Math.max(1,Math.round(parseFloat(v.times))||1)}}
 function bldOk(st){return !!((st.v.n||"").trim()&&(st.t!=="num"||!isNaN(parseFloat(st.v.nt))))}
 function drender(){
   var tb=$("dtype");tb.textContent="";
@@ -504,8 +891,13 @@ function drender(){
   else{
     f.appendChild(di("n",D.t==="brk"?"Habit to quit, like “Smoking”":"Goal, like “Run a 10K”"));
     if(D.t==="brk")f.appendChild(di("e","Emoji (optional)","text","width:150px"));
-    if(D.t==="plan")f.appendChild(di("d","Due date (optional)","date"));
+    if(D.t==="plan"){
+      f.appendChild(di("d","Due date (optional)","date"));
+      f.appendChild(h("div",{class:"add",style:"margin-top:0"},[di("gt","Number target, like 40","number","width:170px"),di("gu","Unit, like lbs","text","flex:1")]));
+      f.appendChild(h("div",{class:"sub",text:"Optional. With a number, progress shows like 9/40 lbs instead of just a percent."}));
+    }
   }
+  var wb=whoBox(D.who);if(wb)f.appendChild(wb);
   var cs=$("sw");cs.textContent="";cs.style.display=D.t==="plan"?"none":"";
   COLORS.forEach(function(c){cs.appendChild(h("button",{type:"button",class:c===pick?"on":"",style:"--c:"+c,"aria-label":"Color "+c,onclick:function(){pick=c;drender()}}))});
   dupd();
@@ -543,32 +935,59 @@ function calc(D,drender){
 }
 function dsave(){
   if(!dok())return;var v=D.v,n=v.n.trim();
-  if(D.t==="habit")S.habits.push({id:uidn(),name:n,color:pick});
-  else if(D.t==="num")S.metrics.push({id:uidn(),name:n,target:parseFloat(v.nt),unit:(v.nu||"").trim(),mode:v.nm||"max",color:pick,emoji:(v.e||"").trim()});
-  else if(D.t==="brk")S.breaks.push({id:uidn(),name:n,color:pick,emoji:(v.e||"").trim()||(/smok|cig|vap/i.test(n)?"🚭":"🚫")});
-  else S.goals.push({id:uidn(),title:n,due:v.d||"",progress:0,done:false});
+  var who=wsel(D.who);
+  if(D.t==="habit"){var hb=Object.assign({id:uidn(),name:n,color:pick,who:who},perVal(v));S.habits.push(hb);hSyncTodo(hb,v)}
+  else if(D.t==="num")S.metrics.push({id:uidn(),name:n,target:parseFloat(v.nt),unit:(v.nu||"").trim(),mode:v.nm||"max",color:pick,emoji:(v.e||"").trim(),who:who});
+  else if(D.t==="brk")S.breaks.push({id:uidn(),name:n,color:pick,emoji:(v.e||"").trim()||(/smok|cig|vap/i.test(n)?"🚭":"🚫"),who:who});
+  else{var g={id:uidn(),title:n,due:v.d||"",progress:0,done:false,who:who},tg=parseFloat(v.gt);if(tg>0){g.target=tg;g.amt=0;g.unit=(v.gu||"").trim()}S.goals.push(g)}
   S.setup=true;save();$("dlg").close();render()
 }
-function openDlg(){D={t:"habit",v:{}};$("dlg").showModal();drender()}
+function openDlg(){D={t:"habit",v:{},who:UID?[UID]:[]};$("dlg").showModal();drender()}
 $("plus").onclick=openDlg;$("dsave").onclick=dsave;$("dcancel").onclick=function(){$("dlg").close()};
 var W=null;
 var TYPES=[["build","Habit builder","Things you do regularly, like reading, or a daily number to hit, like calories or steps."],["brk","Habit breaker","Something you want to quit, like smoking."],["plan","Planner","Bigger goals with a due date."]];
 document.body.appendChild(h("div",{id:"setup",hidden:""}));
 function closeSetup(){$("setup").hidden=true}
-function openSetup(first){W={first:first,step:0,types:{},v:{},b:{t:"habit",v:{}},btn:null};$("setup").hidden=false;wiz()}
+// First-time setup for an account starts by asking Personal or Shared (guests can't share, so they skip it).
+// noKind skips that question, for setting up Personal later after starting with a shared calendar.
+function openSetup(first,noKind){var k=!!(first&&UID&&!noKind);W={first:first,step:k?"kind":0,kind:k,later:!!(first&&UID&&noKind),shared:false,types:{},v:{},b:{t:"habit",v:{}},btn:null};$("setup").hidden=false;wiz()}
 function ok(){var t=W.types,v=W.v;return !!((t.build&&bldOk(W.b))||(t.brk&&(v.brk||"").trim())||(t.plan&&(v.plan||"").trim()))}
 function upd(){if(W.btn)W.btn.disabled=!ok()}
 function fi(id,ph,type,style){var i=h("input",{type:type||"text",placeholder:ph,"aria-label":ph,value:W.v[id]||""});if(style)i.setAttribute("style",style);i.addEventListener("input",function(){W.v[id]=i.value;upd()});return i}
 function fld(title,kids){return h("div",{class:"fld"},[h("b",{text:title})].concat(kids))}
 function wiz(){
   var box=$("setup");box.textContent="";var w=h("div",{class:"wiz"});box.appendChild(w);
+  if(W.step==="kind"){
+    w.appendChild(h("h1",{text:"Welcome. Which calendar do you want to start with?"}));
+    w.appendChild(h("div",{class:"sub",text:"You can use both. Switch between them any time with Personal and Shared at the top."}));
+    [[false,"👤 Personal calendar","Just for you: your own habits, goals and to-dos."],[true,"👥 Shared calendar","With family, roommates or friends who have an account on this device. Everyone can log in it."]].forEach(function(o){
+      w.appendChild(h("button",{class:"opt","aria-pressed":W.shared===o[0],onclick:function(){W.shared=o[0];wiz()}},[h("b",{text:o[1]}),h("span",{class:"sub",text:o[2]})]))});
+    w.appendChild(h("div",{class:"add"},[h("button",{class:"prim",text:"Next",onclick:function(){W.step=W.shared?"shared":0;wiz()}})]));
+    return;
+  }
+  if(W.step==="shared"){
+    w.appendChild(h("h1",{text:"Set up a shared calendar"}));
+    var inv=SH.invitesFor(UID);
+    if(inv.length){
+      w.appendChild(h("h2",{text:"You’ve been invited"}));
+      inv.forEach(function(c){w.appendChild(h("div",{class:"fld"},[h("div",{class:"shrow",style:"padding:0"},[h("div",{class:"grow"},[h("b",{text:"👥 "+c.name}),h("div",{class:"sub",text:"Invited by "+uname(c.owner)})]),h("button",{class:"prim",text:"Join",onclick:function(){SH.accept(c.id,UID);openCal(c.id)}})])]))});
+    }
+    var nm=h("input",{type:"text",maxlength:40,placeholder:"Name, like “Family” or “Roommates”","aria-label":"Shared calendar name"}),err=h("div",{class:"lerr"});
+    function make(){var n=nm.value.trim();if(!n){err.textContent="Give the calendar a name.";return}openCal(SH.create(n,UID))}
+    nm.addEventListener("keydown",function(e){if(e.key==="Enter")make()});
+    w.appendChild(fld(inv.length?"Or start a new one":"Start a new shared calendar",[nm,h("div",{class:"sub",text:"You’ll be able to invite people and add goals once it’s made."}),err]));
+    w.appendChild(h("div",{class:"add"},[h("button",{text:"Back",onclick:function(){W.step="kind";wiz()}}),h("button",{class:"prim",text:"Create calendar",onclick:make})]));
+    w.appendChild(h("div",{class:"sub",text:"Your personal calendar will be set up the first time you open it."}));
+    if(window.matchMedia&&matchMedia("(hover:hover)").matches&&!inv.length)setTimeout(function(){nm.focus()},0);
+    return;
+  }
   if(W.step===0){
     w.appendChild(h("h1",{text:W.first?"Welcome. Let’s set up your calendar.":"Add to your calendar"}));
     w.appendChild(h("h2",{text:"What are you trying to do?"}));
     w.appendChild(h("div",{class:"sub",text:"Pick everything that fits. You can change this later."}));
     TYPES.forEach(function(t){w.appendChild(h("button",{class:"opt","aria-pressed":!!W.types[t[0]],onclick:function(){W.types[t[0]]=!W.types[t[0]];wiz()}},[h("b",{text:t[1]}),h("span",{class:"sub",text:t[2]})]))});
     var nx=h("button",{class:"prim",text:"Next",onclick:function(){W.step=1;wiz()}});nx.disabled=!TYPES.some(function(t){return W.types[t[0]]});
-    w.appendChild(h("div",{class:"add"},[nx,W.first?null:h("button",{text:"Cancel",onclick:closeSetup})]));
+    w.appendChild(h("div",{class:"add"},[W.kind?h("button",{text:"Back",onclick:function(){W.step="kind";wiz()}}):null,nx,W.first?null:h("button",{text:"Cancel",onclick:closeSetup}),W.later?h("button",{text:"Not now",onclick:function(){closeSetup();goHome()}}):null]));
   }else{
     var t=W.types;
     w.appendChild(h("h1",{text:"Add at least one goal"}));
@@ -588,10 +1007,10 @@ function finish(){
   var t=W.types,v=W.v,ci=0;function col(){return COLORS[ci++%COLORS.length]}
   if(W.first){S.habits=[];S.goals=[];S.log={};S.metrics=[];S.vals={};S.breaks=[];S.bl={};S.todos=[]}
   var b=W.b,bn0=(b.v.n||"").trim();
-  if(t.build&&b.t==="habit"&&bn0)S.habits.push({id:uidn(),name:bn0,color:col()});
-  if(t.brk&&(v.brk||"").trim()){var bn=v.brk.trim();S.breaks.push({id:uidn(),name:bn,color:col(),emoji:/smok|cig|vap/i.test(bn)?"🚭":"🚫"})}
-  if(t.plan&&(v.plan||"").trim())S.goals.push({id:uidn(),title:v.plan.trim(),due:v.due||"",progress:0,done:false});
-  if(t.build&&b.t==="num"&&bldOk(b))S.metrics.push({id:uidn(),name:bn0,target:parseFloat(b.v.nt),unit:(b.v.nu||"").trim(),mode:b.v.nm||"max",color:col(),emoji:(b.v.e||"").trim()||(/cal|food|eat/i.test(bn0)?"🔥":"🎯")});
+  if(t.build&&b.t==="habit"&&bn0){var hb=Object.assign({id:uidn(),name:bn0,color:col(),who:wsel([UID])},perVal(b.v));S.habits.push(hb);hSyncTodo(hb,b.v)}
+  if(t.brk&&(v.brk||"").trim()){var bn=v.brk.trim();S.breaks.push({id:uidn(),name:bn,color:col(),emoji:/smok|cig|vap/i.test(bn)?"🚭":"🚫",who:wsel([UID])})}
+  if(t.plan&&(v.plan||"").trim())S.goals.push({id:uidn(),title:v.plan.trim(),due:v.due||"",progress:0,done:false,who:wsel([UID])});
+  if(t.build&&b.t==="num"&&bldOk(b))S.metrics.push({id:uidn(),name:bn0,target:parseFloat(b.v.nt),unit:(b.v.nu||"").trim(),mode:b.v.nm||"max",color:col(),emoji:(b.v.e||"").trim()||autoIcon(bn0)||"🎯",who:wsel([UID])});
   S.setup=true;save();closeSetup();render()
 }
 var THEMES=[["ocean", "Ocean", "#eef2f6", "#1b2636", "#2f6fed"], ["forest", "Forest", "#eef4f0", "#1d3a2c", "#1f8a5b"], ["grape", "Grape", "#f3f0f8", "#2e1f47", "#7c4dcc"], ["sunset", "Sunset", "#f8f2ec", "#3a2414", "#e0661b"], ["rose", "Rose", "#f8eff2", "#3d1726", "#d6336c"], ["mono", "Mono", "#f2f2f2", "#111111", "#6b6b6b"]];
@@ -608,14 +1027,18 @@ $("mbtn").addEventListener("click",function(e){e.stopPropagation();menu($("mlist
 $("mlist").addEventListener("click",function(e){if(e.target.closest("button"))menu(false)});
 document.addEventListener("click",function(e){if(!$("mlist").hidden&&!e.target.closest(".menu"))menu(false)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("mlist").hidden){menu(false);$("mbtn").focus()}});
-// Side panels: the day panel starts open, the others minimized. Opening or closing one is remembered on this device.
-var FOLD={},FOLD0={dayp:true};try{FOLD=JSON.parse(localStorage.getItem("hcfold")||"{}")||{}}catch(e){}
+// Side panels: the day panel and each view's score panel start open, the edit panels minimized. Opening or closing one is remembered on this device.
+// Score panels always start open when the app loads: closing one only lasts until the next reload, so it isn't saved.
+var FOLD={},FOLD0={dayp:true,dscore:true,wscore:true,mscore:true},KEEPOPEN={dscore:1,wscore:1,mscore:1};
+try{FOLD=JSON.parse(localStorage.getItem("hcfold")||"{}")||{}}catch(e){}
+for(var fk in KEEPOPEN)delete FOLD[fk];
+function saveFold(){var o={};for(var k in FOLD)if(!KEEPOPEN[k])o[k]=FOLD[k];try{localStorage.setItem("hcfold",JSON.stringify(o))}catch(e){}}
 [].forEach.call(document.querySelectorAll(".fold"),function(sec){
   var b=sec.querySelector(".fh button"),body=$(b.getAttribute("aria-controls"));
   function isOpen(){return sec.id in FOLD?!!FOLD[sec.id]:!!FOLD0[sec.id]}
   function set(open){b.setAttribute("aria-expanded",open);body.hidden=!open}
   set(isOpen());
-  b.onclick=function(){FOLD[sec.id]=!isOpen();try{localStorage.setItem("hcfold",JSON.stringify(FOLD))}catch(e){}set(FOLD[sec.id])};
+  b.onclick=function(){FOLD[sec.id]=!isOpen();saveFold();set(FOLD[sec.id])};
 });
 var dw=$("dow");["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(function(n){dw.appendChild(h("div",{text:n}))});
 // ---- Accounts (local to this device) ----
@@ -677,10 +1100,130 @@ function loginView(msg){
   ]));
   if(window.matchMedia&&matchMedia("(hover:hover)").matches)setTimeout(function(){user.focus()},0);
 }
+// ---- Shared calendars ----
+// For now they live on this device and are shared between its accounts. Every read and write goes through SH,
+// so a cloud backend can replace it later by reimplementing these functions with the same names and data shapes.
+// Registry ("cb-shared"): {calendarId:{id,name,owner,members:[accountIds],invites:[accountIds]}}.
+// Each calendar's data is stored like a personal calendar, under SH.key(id).
+var SHK="cb-shared";
+var SH={
+  key:function(id){return "habit-cal-shared:"+id},
+  reg:function(){try{return JSON.parse(localStorage.getItem(SHK)||"{}")||{}}catch(e){return {}}},
+  put:function(r){var s=JSON.stringify(r);try{localStorage.setItem(SHK,s)}catch(e){}if(Pref)Pref.set({key:SHK,value:s}).catch(function(){})},
+  list:function(f){var r=SH.reg();return Object.keys(r).map(function(k){return r[k]}).filter(f).sort(function(a,b){return a.name.localeCompare(b.name)})},
+  mine:function(uid){return SH.list(function(c){return c.members.indexOf(uid)>-1})},
+  invitesFor:function(uid){return SH.list(function(c){return c.invites.indexOf(uid)>-1})},
+  get:function(id){return SH.reg()[id]||null},
+  edit:function(id,f){var r=SH.reg();if(!r[id])return;f(r[id],r);SH.put(r)},
+  create:function(name,uid){
+    var r=SH.reg(),id="s"+uidn().slice(1);r[id]={id:id,name:name,owner:uid,members:[uid],invites:[]};SH.put(r);
+    var d=JSON.stringify({habits:[],goals:[],log:{},metrics:[],vals:{},breaks:[],bl:{},todos:[],setup:true});
+    try{localStorage.setItem(SH.key(id),d)}catch(e){}if(Pref)Pref.set({key:SH.key(id),value:d}).catch(function(){});
+    return id
+  },
+  invite:function(id,uid){SH.edit(id,function(c){if(c.members.indexOf(uid)<0&&c.invites.indexOf(uid)<0)c.invites.push(uid)})},
+  uninvite:function(id,uid){SH.edit(id,function(c){c.invites=c.invites.filter(function(x){return x!==uid})})},
+  accept:function(id,uid){SH.edit(id,function(c){c.invites=c.invites.filter(function(x){return x!==uid});if(c.members.indexOf(uid)<0)c.members.push(uid)})},
+  leave:function(id,uid){SH.edit(id,function(c){c.members=c.members.filter(function(x){return x!==uid})})},
+  remove:function(id){var r=SH.reg();delete r[id];SH.put(r);try{localStorage.removeItem(SH.key(id))}catch(e){}if(Pref)Pref.remove({key:SH.key(id)}).catch(function(){})}
+};
+// Which calendar is open: CUR is "" for Personal, "home" for the list of shared calendars, or a shared calendar's id.
+var CUR="",UID=null,PLS=null;
+function uname(id){return ACC[id]?ACC[id].name:id}
+function blankS(){return {habits:[],goals:[],log:{},metrics:[],vals:{},breaks:[],bl:{},todos:[],setup:false}}
+// noSetup: don't start personal setup even if Personal hasn't been set up yet (used behind the shared list).
+function openCal(id,noSetup){
+  CUR=id||"";LS=id?SH.key(id):PLS;S=blankS();
+  try{var raw=localStorage.getItem(LS);if(raw)adopt(raw)}catch(e){}
+  if(id)S.setup=true;
+  closeSetup();rememberCal();render();
+  if(!id&&!S.setup&&!noSetup)openSetup(true,true);
+  if(Pref){var k=LS;Pref.get({key:k}).then(function(r){if(LS!==k)return;if(r&&r.value&&adopt(r.value)){save();render()}else if(S.setup)save()}).catch(function(){})}
+}
+// The list of shared calendars. Personal data is loaded behind it, so nothing shared is left open.
+function goHome(){if(CUR!=="")openCal(null,true);CUR="home";rememberCal();render()}
+function rememberCal(){if(UID)try{localStorage.setItem("cb-cal:"+UID,CUR)}catch(e){}}
+// Reopen the calendar this account had open last. Returns true if it switched away from Personal.
+function restoreCal(){
+  if(!UID)return false;var c=null;try{c=localStorage.getItem("cb-cal:"+UID)}catch(e){}
+  if(c==="home"){goHome();return true}
+  if(c&&SH.get(c)&&SH.get(c).members.indexOf(UID)>-1){openCal(c);return true}
+  return false
+}
+function renderShared(){
+  var home=CUR==="home",cal=CUR&&!home?SH.get(CUR):null;
+  $("left").hidden=home;$("side").hidden=home;$("shhome").hidden=!home;
+  // Switch at the top: Personal | Shared, plus a picker when there are shared calendars
+  var bar=$("calbar");bar.textContent="";
+  var inv=UID?SH.invitesFor(UID).length:0,mine=UID?SH.mine(UID):[];
+  bar.appendChild(h("button",{type:"button",class:"seg","aria-pressed":CUR==="",text:"Personal",onclick:function(){if(CUR!=="")openCal(null)}}));
+  var sb=h("button",{type:"button",class:"seg","aria-pressed":CUR!=="",onclick:function(){if(CUR!=="")return;var l=UID?SH.mine(UID):[];var last=null;try{last=localStorage.getItem("cb-lastshared:"+UID)}catch(e){}
+    if(last&&l.some(function(c){return c.id===last}))openCal(last);else if(l.length===1&&!(UID&&SH.invitesFor(UID).length))openCal(l[0].id);else goHome()}},[document.createTextNode("Shared"),inv?h("span",{class:"badge",title:inv+" invite"+(inv>1?"s":""),text:inv}):null]);
+  bar.appendChild(sb);
+  if(CUR!==""&&mine.length){
+    var pk=h("select",{"aria-label":"Shared calendar"},mine.map(function(c){return h("option",{value:c.id,text:"👥 "+c.name})}).concat([h("option",{value:"home",text:"All shared calendars"+(inv?" ("+inv+" invite"+(inv>1?"s":"")+")":"")+"…"})]));
+    pk.value=CUR;pk.addEventListener("change",function(){if(pk.value==="home")goHome();else openCal(pk.value)});
+    bar.appendChild(pk);
+  }
+  if(cal)try{localStorage.setItem("cb-lastshared:"+UID,cal.id)}catch(e){}
+  if(home)renderShHome();
+  renderMembers(cal);
+}
+function renderShHome(){
+  var box=$("shhome");box.textContent="";
+  box.appendChild(h("h1",{text:"Shared calendars"}));
+  if(!UID){
+    box.appendChild(h("div",{class:"sub",text:"Shared calendars need an account, so the people you invite can find you."}));
+    box.appendChild(h("div",{},[h("button",{type:"button",class:"prim",text:"Log in or create an account",onclick:function(){$("out").click()}})]));
+    return
+  }
+  box.appendChild(h("div",{class:"sub",text:"A shared calendar has its own goals and to-dos that everyone in it can log. You can invite other accounts on this device."}));
+  var inv=SH.invitesFor(UID);
+  if(inv.length){
+    var s=h("section",{},[h("h2",{text:"Invites"})]);
+    inv.forEach(function(c){s.appendChild(h("div",{class:"shrow"},[h("div",{class:"grow"},[h("div",{text:"👥 "+c.name}),h("div",{class:"sub",text:"Invited by "+uname(c.owner)+" · "+c.members.length+" member"+(c.members.length>1?"s":"")})]),
+      h("button",{type:"button",class:"prim",text:"Join",onclick:function(){SH.accept(c.id,UID);openCal(c.id)}}),
+      h("button",{type:"button",text:"Decline",onclick:function(){SH.uninvite(c.id,UID);render()}})]))});
+    box.appendChild(s);
+  }
+  var mine=SH.mine(UID),s2=h("section",{},[h("h2",{text:"Your shared calendars"})]);
+  if(!mine.length)s2.appendChild(h("div",{class:"empty",text:"None yet. Create one below, or ask someone to invite you."}));
+  mine.forEach(function(c){s2.appendChild(h("div",{class:"shrow"},[h("div",{class:"grow"},[h("div",{text:"👥 "+c.name}),h("div",{class:"sub",text:c.members.map(uname).join(", ")})]),h("button",{type:"button",class:"prim",text:"Open",onclick:function(){openCal(c.id)}})]))});
+  box.appendChild(s2);
+  var nm=h("input",{type:"text",maxlength:40,placeholder:"Name, like “Family” or “Roommates”","aria-label":"New shared calendar name"}),err=h("div",{class:"lerr"});
+  function make(){var n=nm.value.trim();if(!n){err.textContent="Give the calendar a name.";return}openCal(SH.create(n,UID))}
+  nm.addEventListener("keydown",function(e){if(e.key==="Enter")make()});
+  box.appendChild(h("section",{},[h("h2",{text:"New shared calendar"}),h("div",{class:"add"},[nm,h("button",{type:"button",class:"prim",text:"Create",onclick:make})]),err]));
+}
+// Members panel (side panel, shared calendars only): who's in it, pending invites, invite someone, leave or delete.
+function renderMembers(c){
+  var sec=$("memb");sec.hidden=!c;if(!c)return;
+  $("mbh").textContent=c.members.length+" member"+(c.members.length>1?"s":"");
+  var box=$("membb");box.textContent="";
+  c.members.forEach(function(m){box.appendChild(h("div",{class:"row"},[h("div",{class:"grow",text:"👤 "+uname(m)+(m===UID?" (you)":"")}),m===c.owner?h("span",{class:"sub",text:"Owner"}):null]))});
+  c.invites.forEach(function(m){box.appendChild(h("div",{class:"row"},[h("div",{class:"grow"},[h("div",{text:"✉️ "+uname(m)}),h("div",{class:"sub",text:"Invited, hasn’t joined yet"})]),h("button",{class:"x","aria-label":"Cancel invite for "+uname(m),text:"Cancel",onclick:function(){SH.uninvite(c.id,m);render()}})]))});
+  var inp=h("input",{type:"text",autocapitalize:"none",placeholder:"Username to invite","aria-label":"Username to invite"}),err=h("div",{class:"lerr"});
+  function inv(){var id=inp.value.trim().toLowerCase();
+    if(!id)return;
+    if(!ACC[id]){err.textContent="No account called “"+inp.value.trim()+"” on this device.";return}
+    if(c.members.indexOf(id)>-1){err.textContent=uname(id)+" is already in this calendar.";return}
+    if(c.invites.indexOf(id)>-1){err.textContent=uname(id)+" is already invited.";return}
+    SH.invite(c.id,id);render()}
+  inp.addEventListener("keydown",function(e){if(e.key==="Enter")inv()});
+  box.appendChild(h("div",{class:"add"},[inp,h("button",{type:"button",text:"Invite",onclick:inv})]));
+  box.appendChild(err);
+  box.appendChild(h("div",{class:"sub",style:"margin-top:6px",text:"They’ll see the invite under Shared the next time they log in on this device."}));
+  var own=c.owner===UID,b=h("button",{type:"button",class:"danger",style:"margin-top:12px",text:own?"Delete calendar":"Leave calendar",onclick:function(){
+    if(!b.dataset.s){b.dataset.s=1;b.textContent=own?"Sure? This deletes it for everyone":"Sure? You’ll need a new invite to come back";return}
+    if(own)SH.remove(c.id);else SH.leave(c.id,UID);
+    goHome()}});
+  box.appendChild(b);
+}
 // boot(id) opens an account's calendar; boot(null) opens the guest calendar, which has its own data.
 function boot(id){
   var guest=id===null;
   USER=guest?{name:"Guest",guest:true}:ACC[id];LS=guest?"habit-cal-guest":LS0+":"+id;var legacy=!!USER.legacy;
+  UID=guest?null:id;PLS=LS;CUR="";
   $("login").hidden=true;document.body.classList.remove("locked");
   $("out").textContent=guest?"👤 Log in":"👤 Switch account";
   $("out").title=guest?"Using as guest. Log in or create an account.":"Logged in as "+USER.name+". Log out to use another account.";
@@ -690,11 +1233,12 @@ function boot(id){
     // On a phone, the native copy wins. If it is missing (first run after an update), seed it from localStorage.
     var get=function(k){return Pref.get({key:k}).then(function(r){return r&&r.value})};
     get(LS).then(function(v){return v||(legacy&&!S.setup?get(LS0):null)}).then(function(v){
+      if(LS!==PLS)return; // a shared calendar was opened meanwhile; don't load personal data over it
       if(v){if(adopt(v)){closeSetup();save();render()}}
       else if(S.setup)save();
-      if(!S.setup)openSetup(true)
+      if(!restoreCal()&&!S.setup)openSetup(true)
     }).catch(function(){if(!S.setup)openSetup(true)})
-  }else if(!S.setup)openSetup(true);
+  }else if(!restoreCal()&&!S.setup)openSetup(true);
 }
 // Logging out reloads the page so no one else's data stays in memory.
 $("out").onclick=function(){try{localStorage.removeItem(SESS);localStorage.removeItem(GST)}catch(e){}location.reload()};
@@ -703,8 +1247,9 @@ function startAuth(){
   if(s&&ACC[s])boot(s);else if(g)boot(null);else{LM=Object.keys(ACC).length?"in":"up";loginView()}
 }
 if(Pref){
-  // Native Preferences keep the account list if the OS clears web storage.
-  Pref.get({key:ACK}).then(function(r){if(r&&r.value){try{localStorage.setItem(ACK,r.value)}catch(e){}}else{loadAccounts();if(Object.keys(ACC).length)saveAccounts()}startAuth()}).catch(startAuth)
+  // Native Preferences keep the account list and the shared-calendar list if the OS clears web storage.
+  Pref.get({key:SHK}).then(function(r){if(r&&r.value){try{localStorage.setItem(SHK,r.value)}catch(e){}}else{var g=SH.reg();if(Object.keys(g).length)SH.put(g)}}).catch(function(){}).then(function(){
+  Pref.get({key:ACK}).then(function(r){if(r&&r.value){try{localStorage.setItem(ACK,r.value)}catch(e){}}else{loadAccounts();if(Object.keys(ACC).length)saveAccounts()}startAuth()}).catch(startAuth)})
 }else startAuth();
 // An app can stay open past midnight, so move "today" forward when it comes back to the screen.
 document.addEventListener("visibilitychange",function(){
